@@ -19,7 +19,7 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [x] **8. Results:** predicted score range (245 scale) with estimate note; section bar chart; 3 weakest topics; explanations; recommended group card; "Send to parent" with mock Telegram preview
 - [x] **9. Tutoring packages and tutor profiles:** group / regions / 1:1 / platform pass / free tier; filters by subject and teaching language; tutor profile pages with bio, score, video placeholder, "Book a free trial lesson"
 - [x] **10. Checkout (fake):** summary; QR, Elsom, MBank, O!Dengi, bank card; installments note; "Demo — no real payment" success screen
-- [ ] **11. Student dashboard:** score chart, progress to target, weak topics, upcoming lessons with "Join lesson", homework, streak, practice by section/topic
+- [x] **11. Student dashboard:** score chart, progress to target, weak topics, upcoming lessons with "Join lesson", homework, streak, practice by section/topic
 - [ ] **12. Parent report:** weekly Telegram/WhatsApp-style report preview + simple parent view page
 - [ ] **13. Tutor panel:** group roster with latest score and weak topics, attendance marking, homework assignment
 - [ ] **14. Polish:** 375px + desktop check; layout, contrast, form labels, keyboard navigation, console errors; prices with spaces
