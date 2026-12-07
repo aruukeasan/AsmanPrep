@@ -4,6 +4,7 @@ This file gives future sessions everything needed to continue the project.
 Read it first, then check `docs/PROGRESS.md` for what's done and what's next.
 
 ## What it is
+
 "AsmanPrep" (Асман, Kyrgyz for "sky") is a **clickable prototype** of an ORT prep platform.
 The ORT (Общереспубликанское тестирование / Жалпы республикалык тестирлөө) is Kyrgyzstan's
 national university and college entrance test.
@@ -12,6 +13,7 @@ national university and college entrance test.
 - It must look polished and real, and work end-to-end.
 
 ## Positioning (shape the whole product around this)
+
 - NOT "another question bank": the government already offers a free app (Bulak) with ~12,000 questions.
 - Core value: **live tutoring by high-scoring ORT graduates** + **personal progress tracking** + **reports for parents**.
 - Funnel: free diagnostic test → predicted score range + weak topics → recommended tutoring group → paid package.
@@ -20,7 +22,9 @@ national university and college entrance test.
 - Users: students in grades 10–11, including outside Bishkek. Payers: parents.
 
 ## Exam facts (structure only)
+
 Write ORIGINAL questions. **Never copy real ORT tests.**
+
 - Main test: 150 questions, 215 minutes.
   - Math 60 (Part I: 30 quantity comparisons; Part II: 30 five-option problems)
   - Analogies and sentence completion 30
@@ -32,6 +36,7 @@ Write ORIGINAL questions. **Never copy real ORT tests.**
   Kyrgyz language and literature, Russian language and literature.
 
 ## Tech
+
 - React + Vite + TypeScript + Tailwind CSS + React Router + Recharts. ESLint + Prettier.
 - Mock data in `src/data` (typed).
 - App state in React context; persist demo progress in localStorage **wrapped in try/catch**.
@@ -44,6 +49,7 @@ Write ORIGINAL questions. **Never copy real ORT tests.**
 - Prices are formatted with spaces: "2 000 сом".
 
 ## Commands
+
 ```bash
 npm install       # install dependencies
 npm run dev       # local dev server (http://localhost:5173)
@@ -53,6 +59,7 @@ npm run format    # Prettier
 ```
 
 ## Working rules (follow for EVERY step)
+
 1. Before starting a batch of work, show a short plan (file structure + order of steps).
    Continue without waiting unless something is unclear or risky; then ask.
 2. For each roadmap step:
@@ -73,4 +80,5 @@ npm run format    # Prettier
 6. At the very end: final summary (what's built, how to run locally, what's mocked, 5 next-step ideas).
 
 ## Roadmap
+
 See `docs/PROGRESS.md` for the full checklist (steps 0–15).

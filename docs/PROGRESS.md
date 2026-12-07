@@ -3,7 +3,7 @@
 Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built for production, committed and pushed.
 
 - [x] **0. Project setup:** CLAUDE.md, docs/PROGRESS.md, README.md, .gitignore
-- [ ] **1. Scaffold:** Vite + React + TS, Tailwind, React Router, ESLint, Prettier; placeholder pages and routes for every screen
+- [x] **1. Scaffold:** Vite + React + TS, Tailwind, React Router, ESLint, Prettier; placeholder pages and routes for every screen
 - [ ] **2. Design system:** src/config.ts; Button, Card, Badge, ProgressBar, Input, Select, Modal; mobile-first Layout (header with logo + language switch, footer with "Prototype — demo data" badge); /dev page with all components
 - [ ] **3. i18n:** Kyrgyz (default) + Russian, working language switch, choice remembered
 - [ ] **4. Mock data:**
