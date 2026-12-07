@@ -5,7 +5,7 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [x] **0. Project setup:** CLAUDE.md, docs/PROGRESS.md, README.md, .gitignore
 - [x] **1. Scaffold:** Vite + React + TS, Tailwind, React Router, ESLint, Prettier; placeholder pages and routes for every screen
 - [x] **2. Design system:** src/config.ts; Button, Card, Badge, ProgressBar, Input, Select, Modal; mobile-first Layout (header with logo + language switch, footer with "Prototype — demo data" badge); /dev page with all components
-- [ ] **3. i18n:** Kyrgyz (default) + Russian, working language switch, choice remembered
+- [x] **3. i18n:** Kyrgyz (default) + Russian, working language switch, choice remembered
 - [ ] **4. Mock data:**
   - [ ] 15+ original questions with explanations across all 4 main-test sections (incl. quantity comparisons)
   - [ ] 5 tutors (initials avatars, ORT score 215–235, university, subjects, teaching language, rating, bio)

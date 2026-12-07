@@ -1,5 +1,5 @@
 import Placeholder from '../components/Placeholder';
 
 export default function DashboardPage() {
-  return <Placeholder title="Student dashboard" route="/dashboard" />;
+  return <Placeholder page="dashboard" route="/dashboard" />;
 }

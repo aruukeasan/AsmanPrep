@@ -48,6 +48,16 @@ Write ORIGINAL questions. **Never copy real ORT tests.**
   One accent color (mountain blue/teal), white space, rounded cards, Cyrillic-friendly font (Inter or Manrope).
 - Prices are formatted with spaces: "2 000 сом".
 
+## Code conventions
+
+- UI strings: add to `src/i18n/ky.ts` first (it defines the shape), then `src/i18n/ru.ts`
+  (TypeScript errors if a key is missing). Read them with `const { t } = useI18n()` → `t.section.key`.
+  Placeholders use `fmt(t.x.y, { n: 3 })` with `{n}` in the string.
+- Bilingual mock content (questions, bios) uses `Localized = { ky, ru }`; render with `useLocalize()`.
+- localStorage only through `src/lib/storage.ts` (`loadJSON` / `saveJSON`, already try/catch).
+- Prices only through `formatPrice()` in `src/lib/format.ts` → "2 000 сом".
+- Reusable UI lives in `src/components/ui`; `/dev` shows all of it.
+
 ## Commands
 
 ```bash
