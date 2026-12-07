@@ -23,7 +23,7 @@ export default function ChoiceGroup<T extends string>({
 }) {
   const errorId = useId();
   return (
-    <fieldset aria-describedby={error ? errorId : undefined}>
+    <fieldset className="min-w-0" aria-describedby={error ? errorId : undefined}>
       <legend className="mb-1.5 text-sm font-medium text-slate-800">{legend}</legend>
       <div className={cn('grid gap-2', columns === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
         {options.map((o) => (
