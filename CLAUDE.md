@@ -1,0 +1,76 @@
+# CLAUDE.md — AsmanPrep (ORT prep prototype)
+
+This file gives future sessions everything needed to continue the project.
+Read it first, then check `docs/PROGRESS.md` for what's done and what's next.
+
+## What it is
+"AsmanPrep" (Асман, Kyrgyz for "sky") is a **clickable prototype** of an ORT prep platform.
+The ORT (Общереспубликанское тестирование / Жалпы республикалык тестирлөө) is Kyrgyzstan's
+national university and college entrance test.
+
+- Mock data only: **no backend, no real auth, no real payments.**
+- It must look polished and real, and work end-to-end.
+
+## Positioning (shape the whole product around this)
+- NOT "another question bank": the government already offers a free app (Bulak) with ~12,000 questions.
+- Core value: **live tutoring by high-scoring ORT graduates** + **personal progress tracking** + **reports for parents**.
+- Funnel: free diagnostic test → predicted score range + weak topics → recommended tutoring group → paid package.
+- **Kyrgyz-first**: ~55% of students take the ORT in Kyrgyz and have fewer good resources.
+  Kyrgyz is the default language, Russian is second.
+- Users: students in grades 10–11, including outside Bishkek. Payers: parents.
+
+## Exam facts (structure only)
+Write ORIGINAL questions. **Never copy real ORT tests.**
+- Main test: 150 questions, 215 minutes.
+  - Math 60 (Part I: 30 quantity comparisons; Part II: 30 five-option problems)
+  - Analogies and sentence completion 30
+  - Reading comprehension 30
+  - Practical grammar 30
+- Scaled max **245** for the main test (subject tests max 150). Common university threshold: **110**.
+- Options labelled **А, Б, В, Г, Д**.
+- Subject tests: math, physics, chemistry, biology, history, English,
+  Kyrgyz language and literature, Russian language and literature.
+
+## Tech
+- React + Vite + TypeScript + Tailwind CSS + React Router + Recharts. ESLint + Prettier.
+- Mock data in `src/data` (typed).
+- App state in React context; persist demo progress in localStorage **wrapped in try/catch**.
+- i18n: Kyrgyz (default) and Russian. **All UI text lives in translation files.**
+  Natural Russian; for Kyrgyz, mark uncertain strings with `// TODO: native check`.
+- Brand name, tagline, colors and prices live in ONE file: `src/config.ts`.
+- Mobile-first (design for 375px first), responsive to desktop.
+- Design: clean, modern, trustworthy for teens and parents, not childish.
+  One accent color (mountain blue/teal), white space, rounded cards, Cyrillic-friendly font (Inter or Manrope).
+- Prices are formatted with spaces: "2 000 сом".
+
+## Commands
+```bash
+npm install       # install dependencies
+npm run dev       # local dev server (http://localhost:5173)
+npm run lint      # ESLint
+npm run build     # type-check + production build
+npm run format    # Prettier
+```
+
+## Working rules (follow for EVERY step)
+1. Before starting a batch of work, show a short plan (file structure + order of steps).
+   Continue without waiting unless something is unclear or risky; then ask.
+2. For each roadmap step:
+   - Build it.
+   - Run `npm run lint` and `npm run build`; fix all errors before moving on.
+   - Tick the step in `docs/PROGRESS.md`.
+   - Commit with a clear conventional message (`feat:`, `fix:`, `chore:`, `docs:`) and push to `main`.
+   - Write a SHORT summary:
+
+     **Step N — <name>** ✅
+     - What I built: 2–4 bullets in plain language
+     - Key files: main files created or changed
+     - How to check it: route to open and what to click
+     - Notes: anything mocked, uncertain or worth improving (one line, or "none")
+3. Keep summaries short and simple. The owner is learning: plain words, no long code dumps.
+4. If a push fails (auth, remote not set), stop and tell the owner exactly what to run to fix it.
+5. Never use real people's photos or real ORT test content. All questions must be original.
+6. At the very end: final summary (what's built, how to run locally, what's mocked, 5 next-step ideas).
+
+## Roadmap
+See `docs/PROGRESS.md` for the full checklist (steps 0–15).
