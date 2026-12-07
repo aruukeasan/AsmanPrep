@@ -539,7 +539,6 @@ const ru: Dict = {
     title: 'Панель тьютора',
     subtitle: 'Демо: вы вошли как {name}.',
     groups: 'Группы',
-    studentsN: '{n} учеников',
     avgScore: 'Средний балл',
     avgGain: 'Средний рост',
     commonWeak: 'Частая слабая тема',

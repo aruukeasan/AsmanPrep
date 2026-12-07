@@ -18,6 +18,7 @@ export default function SectionBarChart({
       <div className="h-56 w-full" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
+            accessibilityLayer={false}
             data={data}
             layout="vertical"
             margin={{ top: 0, right: 44, bottom: 0, left: 0 }}

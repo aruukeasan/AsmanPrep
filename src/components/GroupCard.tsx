@@ -36,11 +36,11 @@ export default function GroupCard({
       </div>
       <ul className="mt-3 space-y-2 text-sm text-slate-700">
         <li className="flex items-center gap-2">
-          <Icon name="calendar" className="size-4 text-slate-400" />
+          <Icon name="calendar" className="size-4 text-slate-500" />
           {labels.schedule(group)} · {t.group.online}
         </li>
         <li className="flex items-center gap-2">
-          <Icon name="globe" className="size-4 text-slate-400" />
+          <Icon name="globe" className="size-4 text-slate-500" />
           {t.teachingLang[group.language]}
         </li>
         <li

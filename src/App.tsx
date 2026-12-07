@@ -1,17 +1,20 @@
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import LandingPage from './pages/LandingPage';
-import SignUpPage from './pages/SignUpPage';
-import DiagnosticPage from './pages/DiagnosticPage';
-import ResultsPage from './pages/ResultsPage';
-import PackagesPage from './pages/PackagesPage';
-import TutorProfilePage from './pages/TutorProfilePage';
-import CheckoutPage from './pages/CheckoutPage';
-import DashboardPage from './pages/DashboardPage';
-import ParentReportPage from './pages/ParentReportPage';
-import TutorPanelPage from './pages/TutorPanelPage';
-import DevPage from './pages/DevPage';
-import NotFoundPage from './pages/NotFoundPage';
+
+// Every page except the landing loads on demand (smaller first download on slow mobile internet).
+const SignUpPage = lazy(() => import('./pages/SignUpPage'));
+const DiagnosticPage = lazy(() => import('./pages/DiagnosticPage'));
+const ResultsPage = lazy(() => import('./pages/ResultsPage'));
+const PackagesPage = lazy(() => import('./pages/PackagesPage'));
+const TutorProfilePage = lazy(() => import('./pages/TutorProfilePage'));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const ParentReportPage = lazy(() => import('./pages/ParentReportPage'));
+const TutorPanelPage = lazy(() => import('./pages/TutorPanelPage'));
+const DevPage = lazy(() => import('./pages/DevPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 export default function App() {
   return (

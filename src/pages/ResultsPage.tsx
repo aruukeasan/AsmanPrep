@@ -200,25 +200,27 @@ export default function ResultsPage() {
           <div className="mt-4">
             <SectionBarChart data={chartData} caption={R.sectionsCaption} />
           </div>
-          <table className="sr-only">
-            <caption>{R.sectionsTitle}</caption>
-            <thead>
-              <tr>
-                <th>{R.tableSection}</th>
-                <th>{R.tablePercent}</th>
-                <th>{R.tableCount}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {chartData.map((d) => (
-                <tr key={d.name}>
-                  <td>{d.name}</td>
-                  <td>{d.percent}</td>
-                  <td>{d.detail}</td>
+          <div className="sr-only">
+            <table>
+              <caption>{R.sectionsTitle}</caption>
+              <thead>
+                <tr>
+                  <th>{R.tableSection}</th>
+                  <th>{R.tablePercent}</th>
+                  <th>{R.tableCount}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {chartData.map((d) => (
+                  <tr key={d.name}>
+                    <td>{d.name}</td>
+                    <td>{d.percent}</td>
+                    <td>{d.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Card>
 
         {/* Weak topics */}

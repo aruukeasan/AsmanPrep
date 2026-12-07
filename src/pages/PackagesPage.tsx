@@ -58,7 +58,7 @@ function FilterPill({
           ? 'border-brand-700 bg-brand-700 text-white'
           : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400',
         disabled &&
-          'cursor-not-allowed border-dashed bg-slate-50 text-slate-400 hover:border-slate-300',
+          'cursor-not-allowed border-dashed bg-slate-50 text-slate-500 hover:border-slate-300',
       )}
     >
       {children}
@@ -200,7 +200,7 @@ export default function PackagesPage() {
             })}
           </div>
           <p className="mt-4 flex items-start gap-2 text-sm text-slate-600">
-            <Icon name="info" className="mt-0.5 size-4 shrink-0 text-slate-400" />
+            <Icon name="info" className="mt-0.5 size-4 shrink-0 text-slate-500" />
             {P.paymentNote}
           </p>
         </Container>
@@ -321,7 +321,12 @@ export default function PackagesPage() {
       <section aria-labelledby="compare" className="py-10 sm:py-14">
         <Container>
           <SectionHeading id="compare" title={P.compareTitle} />
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+          <div
+            className="overflow-x-auto rounded-2xl border border-slate-200 bg-white"
+            tabIndex={0}
+            role="region"
+            aria-labelledby="compare"
+          >
             <table className="w-full min-w-[40rem] text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-left">

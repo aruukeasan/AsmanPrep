@@ -162,25 +162,27 @@ export default function DashboardPage() {
               thresholdLabel={fmt(D.chartThreshold, { n: exam.universityThreshold })}
             />
           </div>
-          <table className="sr-only">
-            <caption>{D.chartTitle}</caption>
-            <thead>
-              <tr>
-                <th>{D.tableDate}</th>
-                <th>{D.tableTest}</th>
-                <th>{D.tableScore}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {chartData.map((d) => (
-                <tr key={d.date}>
-                  <td>{d.date}</td>
-                  <td>{d.label}</td>
-                  <td>{d.score}</td>
+          <div className="sr-only">
+            <table>
+              <caption>{D.chartTitle}</caption>
+              <thead>
+                <tr>
+                  <th>{D.tableDate}</th>
+                  <th>{D.tableTest}</th>
+                  <th>{D.tableScore}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {chartData.map((d) => (
+                  <tr key={d.date}>
+                    <td>{d.date}</td>
+                    <td>{d.label}</td>
+                    <td>{d.score}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div className="mt-5 border-t border-slate-100 pt-5">
             <p className="text-sm font-semibold text-slate-900">{D.progressTitle}</p>
             <ProgressBar
@@ -341,7 +343,7 @@ export default function DashboardPage() {
                           )}
                           {l(tp.name)}
                         </span>
-                        <span className="shrink-0 text-xs text-slate-400">
+                        <span className="shrink-0 text-xs text-slate-500">
                           {topicQuestionCount(tp.id)}
                         </span>
                       </button>

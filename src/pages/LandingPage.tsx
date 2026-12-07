@@ -31,9 +31,15 @@ function ResultPreview() {
       <p className="mt-3 text-xs text-slate-500">{t.landing.previewScore}</p>
       <p className="text-4xl font-extrabold tracking-tight text-slate-900">
         128–142{' '}
-        <span className="text-base font-semibold text-slate-400">/ {exam.mainMaxScore}</span>
+        <span className="text-base font-semibold text-slate-500">/ {exam.mainMaxScore}</span>
       </p>
-      <ProgressBar value={135} max={exam.mainMaxScore} size="sm" className="mt-3" />
+      <ProgressBar
+        value={135}
+        max={exam.mainMaxScore}
+        size="sm"
+        className="mt-3"
+        ariaLabel={t.landing.previewScore}
+      />
       <p className="mt-5 text-xs text-slate-500">{t.landing.previewWeak}</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {(['math-geometry', 'math-percent', 'grammar-cases'] as const).map((id) => (
@@ -128,7 +134,7 @@ export default function LandingPage() {
                   <span className="bg-brand-700 flex size-10 items-center justify-center rounded-xl text-white">
                     <Icon name={stepIcons[i]} />
                   </span>
-                  <span className="text-sm font-bold text-slate-400">0{i + 1}</span>
+                  <span className="text-sm font-bold text-slate-500">0{i + 1}</span>
                 </div>
                 <h3 className="mt-4 text-lg font-bold text-slate-900">{step.title}</h3>
                 <p className="mt-1 text-sm text-slate-600">{step.text}</p>
@@ -241,7 +247,7 @@ export default function LandingPage() {
                   {item.q}
                   <span
                     aria-hidden
-                    className="text-xl leading-none text-slate-400 transition-transform group-open:rotate-45"
+                    className="text-xl leading-none text-slate-500 transition-transform group-open:rotate-45"
                   >
                     +
                   </span>

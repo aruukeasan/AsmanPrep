@@ -27,7 +27,7 @@ export default function LanguageSwitch() {
             'rounded-md px-2.5 py-1 text-xs font-bold transition-colors',
             lang === l
               ? 'text-brand-800 bg-white shadow-sm'
-              : 'text-slate-500 hover:text-slate-800',
+              : 'text-slate-600 hover:text-slate-900',
           )}
         >
           {labels[l].short}

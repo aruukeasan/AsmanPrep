@@ -23,7 +23,7 @@ export default function TelegramPreview({
         className={
           wa
             ? 'flex items-center gap-2 bg-[#075e54] px-4 py-2.5 text-white'
-            : 'flex items-center gap-2 bg-[#517da2] px-4 py-2.5 text-white'
+            : 'flex items-center gap-2 bg-[#3d6a91] px-4 py-2.5 text-white'
         }
       >
         <span className="flex size-8 items-center justify-center rounded-full bg-white/20">
@@ -33,7 +33,7 @@ export default function TelegramPreview({
         </span>
         <div className="leading-tight">
           <p className="text-sm font-semibold">{botName}</p>
-          <p className="text-xs text-white/70">{wa ? 'WhatsApp' : 'bot'}</p>
+          <p className="text-xs text-white/90">{wa ? 'WhatsApp' : 'bot'}</p>
         </div>
       </div>
       <div className="p-3 sm:p-4">
@@ -43,7 +43,7 @@ export default function TelegramPreview({
               {line}
             </p>
           ))}
-          <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-slate-400">
+          <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-slate-500">
             {time}
             <Icon name="check" className="size-3.5 text-sky-500" />
           </p>

@@ -542,7 +542,6 @@ const ky = {
     title: 'Тьютордун панели',
     subtitle: 'Демо: сиз {name} катары кирдиңиз.',
     groups: 'Топтор',
-    studentsN: '{n} окуучу',
     avgScore: 'Орточо балл',
     avgGain: 'Орточо өсүш',
     commonWeak: 'Көп кездешкен алсыз тема',

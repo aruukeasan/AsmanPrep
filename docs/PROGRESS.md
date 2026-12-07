@@ -22,5 +22,5 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [x] **11. Student dashboard:** score chart, progress to target, weak topics, upcoming lessons with "Join lesson", homework, streak, practice by section/topic
 - [x] **12. Parent report:** weekly Telegram/WhatsApp-style report preview + simple parent view page
 - [x] **13. Tutor panel:** group roster with latest score and weak topics, attendance marking, homework assignment
-- [ ] **14. Polish:** 375px + desktop check; layout, contrast, form labels, keyboard navigation, console errors; prices with spaces
+- [x] **14. Polish:** 375px + desktop check; layout, contrast, form labels, keyboard navigation, console errors; prices with spaces
 - [ ] **15. Deploy prep:** Vercel-ready, README deploy steps + screenshots section, instructions for auto-deploy on push

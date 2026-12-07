@@ -4,6 +4,8 @@ type Props = {
   value: number;
   max?: number;
   label?: string;
+  /** Accessible name when no visible label is shown. */
+  ariaLabel?: string;
   showValue?: boolean;
   size?: 'sm' | 'md';
   className?: string;
@@ -13,6 +15,7 @@ export default function ProgressBar({
   value,
   max = 100,
   label,
+  ariaLabel,
   showValue,
   size = 'md',
   className,
@@ -31,7 +34,7 @@ export default function ProgressBar({
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={value}
-        aria-label={label}
+        aria-label={label ?? ariaLabel}
         className={cn(
           'w-full overflow-hidden rounded-full bg-slate-200',
           size === 'sm' ? 'h-1.5' : 'h-2.5',

@@ -8,7 +8,7 @@ export const packages: Package[] = [
     price: prices.free,
     unit: 'free',
     includesLessons: false,
-    name: { ky: 'Акысыз', ru: 'Бесплатно' },
+    name: { ky: 'Старт', ru: 'Старт' },
     description: {
       ky: 'Деңгээлиңизди билип, баштап көрүңүз',
       ru: 'Узнайте свой уровень и попробуйте',

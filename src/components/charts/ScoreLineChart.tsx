@@ -36,7 +36,11 @@ export default function ScoreLineChart({
   return (
     <div className="h-64 w-full" aria-hidden>
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 16, right: 28, bottom: 4, left: -16 }}>
+        <LineChart
+          accessibilityLayer={false}
+          data={data}
+          margin={{ top: 16, right: 28, bottom: 4, left: -16 }}
+        >
           <CartesianGrid stroke={GRID} vertical={false} />
           <XAxis
             dataKey="date"
