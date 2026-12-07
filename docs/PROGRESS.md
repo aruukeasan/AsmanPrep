@@ -6,13 +6,13 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [x] **1. Scaffold:** Vite + React + TS, Tailwind, React Router, ESLint, Prettier; placeholder pages and routes for every screen
 - [x] **2. Design system:** src/config.ts; Button, Card, Badge, ProgressBar, Input, Select, Modal; mobile-first Layout (header with logo + language switch, footer with "Prototype — demo data" badge); /dev page with all components
 - [x] **3. i18n:** Kyrgyz (default) + Russian, working language switch, choice remembered
-- [ ] **4. Mock data:**
-  - [ ] 15+ original questions with explanations across all 4 main-test sections (incl. quantity comparisons)
-  - [ ] 5 tutors (initials avatars, ORT score 215–235, university, subjects, teaching language, rating, bio)
-  - [ ] 4 groups with level, schedule and seats left
-  - [ ] packages with prices from config
-  - [ ] demo student with mock results 118 → 131 → 142
-  - [ ] realistic Kyrgyz names and cities (Bishkek, Osh, Jalal-Abad, Karakol, Naryn, Talas, Batken)
+- [x] **4. Mock data:**
+  - [x] 15+ original questions with explanations across all 4 main-test sections (incl. quantity comparisons)
+  - [x] 5 tutors (initials avatars, ORT score 215–235, university, subjects, teaching language, rating, bio)
+  - [x] 4 groups with level, schedule and seats left
+  - [x] packages with prices from config
+  - [x] demo student with mock results 118 → 131 → 142
+  - [x] realistic Kyrgyz names and cities (Bishkek, Osh, Jalal-Abad, Karakol, Naryn, Talas, Batken)
 - [ ] **5. Landing page:** hero + CTA, problem section, how it works (3 steps), tutor highlights, package preview, free national mock test banner, FAQ, waitlist form with success message
 - [ ] **6. Sign-up (fake):** name, grade (10/11), region, test language, parent's phone/Telegram, parent-consent checkbox for under-18s
 - [ ] **7. Diagnostic test:** 12–15 questions, one per screen, options А–Д, timer, progress bar, section indicator, back/next, confirm-before-finish

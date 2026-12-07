@@ -8,6 +8,7 @@ import Modal from '../components/ui/Modal';
 import ProgressBar from '../components/ui/ProgressBar';
 import Select from '../components/ui/Select';
 import { brand, colors, prices } from '../config';
+import { demoStudent, diagnosticQuestions, groups, packages, questions, tutors } from '../data';
 import { formatPrice } from '../lib/format';
 
 /** Internal design-system showcase (English only on purpose — it is a developer page). */
@@ -119,6 +120,41 @@ export default function DevPage() {
               { value: 'naryn', label: 'Naryn' },
             ]}
           />
+        </div>
+      </Section>
+
+      <Section title="Mock data (src/data)">
+        <div className="grid gap-3 text-sm sm:grid-cols-3">
+          <Card>
+            <div className="text-2xl font-bold">{questions.length}</div>
+            <div className="text-slate-600">
+              questions · {diagnosticQuestions.length} in the diagnostic
+            </div>
+          </Card>
+          <Card>
+            <div className="text-2xl font-bold">{tutors.length}</div>
+            <div className="text-slate-600">
+              tutors · ORT {tutors.map((t) => t.ortScore).join(', ')}
+            </div>
+          </Card>
+          <Card>
+            <div className="text-2xl font-bold">{groups.length}</div>
+            <div className="text-slate-600">
+              groups · seats left {groups.map((g) => g.seatsLeft).join(', ')}
+            </div>
+          </Card>
+          <Card>
+            <div className="text-2xl font-bold">{packages.length}</div>
+            <div className="text-slate-600">
+              packages · {packages.map((p) => formatPrice(p.price)).join(' / ')}
+            </div>
+          </Card>
+          <Card className="sm:col-span-2">
+            <div className="text-2xl font-bold">{demoStudent.name}</div>
+            <div className="text-slate-600">
+              demo student · results {demoStudent.results.map((r) => r.score).join(' → ')}
+            </div>
+          </Card>
         </div>
       </Section>
 
