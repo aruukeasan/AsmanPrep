@@ -22,7 +22,10 @@ export default function SectionHeading({
       )}
     >
       <div className="max-w-2xl">
-        <h2 id={id} className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        <h2
+          id={id}
+          className="scroll-mt-24 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
+        >
           {title}
         </h2>
         {text && <p className="mt-2 text-slate-600">{text}</p>}

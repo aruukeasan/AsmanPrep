@@ -32,11 +32,21 @@ export const currency = 'сом';
 /** All prices in som. */
 export const prices = {
   /** Group lessons, per subject per month (6–8 students, 2 lessons/week). */
-  group: { min: 2000, max: 3000, standard: 2500 },
+  group: { min: 2000, max: 3000, standard: 2500, byLevel: { 1: 2000, 2: 2500, 3: 3000 } },
   /** Cheaper online group option for students outside Bishkek. */
   groupRegions: 1500,
   /** 1:1 tutoring per hour, sold in packs. */
-  oneOnOne: { min: 500, max: 800, standard: 650, packSize: 8 },
+  oneOnOne: {
+    min: 500,
+    max: 800,
+    standard: 650,
+    packSize: 8,
+    /** Hourly rate per tutor (within min–max). */
+    byTutor: { nurlan: 800, aibek: 700, aizada: 600, begimai: 550, timur: 500 } as Record<
+      string,
+      number
+    >,
+  },
   /** Platform pass: practice + mock tests + tracking, no lessons, for Feb–May season. */
   platformPass: { min: 990, max: 1490, standard: 1290 },
   /** Free tier: diagnostic + 1 mock test per month. */

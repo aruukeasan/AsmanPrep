@@ -30,7 +30,9 @@ export default function PackageCard({
       </div>
       <p className="mt-1 text-sm text-slate-600">{l(pkg.description)}</p>
       <p className="mt-4">
-        <span className="text-3xl font-extrabold tracking-tight text-slate-900">{amount}</span>
+        <span className="text-3xl font-extrabold tracking-tight whitespace-nowrap text-slate-900">
+          {amount}
+        </span>
         {unit && <span className="ml-1.5 text-sm text-slate-500">{unit}</span>}
       </p>
       <ul className="mt-4 flex-1 space-y-2 text-sm text-slate-700">

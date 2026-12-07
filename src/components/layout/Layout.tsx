@@ -5,11 +5,16 @@ import Footer from './Footer';
 import Header from './Header';
 
 export default function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { t } = useI18n();
+  // New page → scroll to top, or to the #anchor if the link has one.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   return (
     <div className="flex min-h-dvh flex-col">

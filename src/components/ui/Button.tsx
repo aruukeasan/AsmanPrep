@@ -30,7 +30,7 @@ type CommonProps = {
 };
 
 type ButtonProps = CommonProps & ButtonHTMLAttributes<HTMLButtonElement> & { to?: undefined };
-type LinkProps = CommonProps & { to: string; onClick?: () => void };
+type LinkProps = CommonProps & { to: string; onClick?: () => void; 'aria-label'?: string };
 
 /** Button, or a router Link styled as a button when `to` is given. */
 export default function Button(props: ButtonProps | LinkProps) {
@@ -39,7 +39,12 @@ export default function Button(props: ButtonProps | LinkProps) {
 
   if (props.to !== undefined) {
     return (
-      <Link to={props.to} onClick={props.onClick} className={classes}>
+      <Link
+        to={props.to}
+        onClick={props.onClick}
+        aria-label={props['aria-label']}
+        className={classes}
+      >
         {children}
       </Link>
     );

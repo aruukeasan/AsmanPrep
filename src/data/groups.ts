@@ -1,3 +1,4 @@
+import { prices } from '../config';
 import type { Group } from './types';
 
 /** All groups meet online (so students from any region can join), 2 lessons per week. */
@@ -66,4 +67,9 @@ export function recommendGroup(predictedScore: number): Group {
     regular.find((g) => predictedScore >= g.targetRange[0] && predictedScore <= g.targetRange[1]) ??
     regular[1]
   );
+}
+
+/** Monthly price of a group (by level; regions groups have one cheaper price). */
+export function groupPrice(g: Group): number {
+  return g.regions ? prices.groupRegions : prices.group.byLevel[g.level];
 }
