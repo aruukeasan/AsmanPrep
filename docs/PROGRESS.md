@@ -13,7 +13,7 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
   - [x] packages with prices from config
   - [x] demo student with mock results 118 → 131 → 142
   - [x] realistic Kyrgyz names and cities (Bishkek, Osh, Jalal-Abad, Karakol, Naryn, Talas, Batken)
-- [ ] **5. Landing page:** hero + CTA, problem section, how it works (3 steps), tutor highlights, package preview, free national mock test banner, FAQ, waitlist form with success message
+- [x] **5. Landing page:** hero + CTA, problem section, how it works (3 steps), tutor highlights, package preview, free national mock test banner, FAQ, waitlist form with success message
 - [ ] **6. Sign-up (fake):** name, grade (10/11), region, test language, parent's phone/Telegram, parent-consent checkbox for under-18s
 - [ ] **7. Diagnostic test:** 12–15 questions, one per screen, options А–Д, timer, progress bar, section indicator, back/next, confirm-before-finish
 - [ ] **8. Results:** predicted score range (245 scale) with estimate note; section bar chart; 3 weakest topics; explanations; recommended group card; "Send to parent" with mock Telegram preview
