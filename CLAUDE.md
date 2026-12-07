@@ -92,3 +92,9 @@ npm run format    # Prettier
 ## Roadmap
 
 See `docs/PROGRESS.md` for the full checklist (steps 0–15).
+
+## Status
+
+Prototype complete (steps 0–15). Deploys on Vercel via `vercel.json` (SPA rewrites to `index.html`).
+README has deploy steps and screenshots (`docs/screenshots/`). Remove the `noindex` meta in
+`index.html` before a real launch.

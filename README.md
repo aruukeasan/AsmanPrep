@@ -4,6 +4,7 @@
 **ORT**, Kyrgyzstan's national university entrance test.
 
 > ⚠️ Prototype with demo data only. There is no backend, no real accounts and no real payments.
+> All test questions are original. None are copied from real ORT tests.
 
 ## The idea
 
@@ -16,13 +17,57 @@ A free question bank already exists, so AsmanPrep is built around what students 
 
 **Funnel:** free diagnostic test → predicted score range + weak topics → recommended group → paid package.
 
+## What you can click
+
+| Route             | What it shows                                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| `/`               | Landing page: hero, how it works, tutors, packages, free national mock test, FAQ, waitlist form    |
+| `/signup`         | Fake sign-up: name, grade, region, test language, parent contact, parent consent                   |
+| `/diagnostic`     | 15-question diagnostic with timer, sections, options А–Д, back/next, confirm before finishing      |
+| `/results`        | Predicted score range (out of 245), section chart, weakest topics, recommended group, parent share |
+| `/packages`       | Group, regional group, 1:1, platform pass and free tier, with subject/language filters             |
+| `/tutors/aibek`   | Tutor profile: bio, ORT score, video placeholder, "Book a free trial lesson"                       |
+| `/checkout/group` | Fake checkout: QR, Elsom, MBank, O!Dengi, bank card, then a "demo payment" success screen          |
+| `/dashboard`      | Student dashboard: score chart, target progress, lessons, homework, streak, practice               |
+| `/parent`         | Parent view and weekly Telegram-style report                                                       |
+| `/tutor-panel`    | Tutor panel: group roster, attendance, homework assignment                                         |
+| `/dev`            | All UI components on one page                                                                      |
+
+Use the **KG / RU** switch in the header to change language. Your progress is saved in the browser (localStorage).
+
+## Screenshots
+
+| Landing                                                     | Diagnostic                                                     | Results                                                     |
+| ----------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
+| <img src="docs/screenshots/landing-mobile.jpg" width="240"> | <img src="docs/screenshots/diagnostic-mobile.jpg" width="240"> | <img src="docs/screenshots/results-mobile.jpg" width="240"> |
+
+| Tutor profile                                                     | Checkout                                                     |
+| ----------------------------------------------------------------- | ------------------------------------------------------------ |
+| <img src="docs/screenshots/tutor-profile-mobile.jpg" width="240"> | <img src="docs/screenshots/checkout-mobile.jpg" width="240"> |
+
+**Packages**
+
+![Packages](docs/screenshots/packages-desktop.jpg)
+
+**Student dashboard**
+
+![Student dashboard](docs/screenshots/dashboard-desktop.jpg)
+
+**Parent report**
+
+![Parent report](docs/screenshots/parent-desktop.jpg)
+
+**Tutor panel**
+
+![Tutor panel](docs/screenshots/tutor-panel-desktop.jpg)
+
 ## Tech
 
-React · Vite · TypeScript · Tailwind CSS · React Router · Recharts · ESLint · Prettier
+React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router · Recharts · ESLint · Prettier
 
 ## Run locally
 
-You need Node.js 18+ installed.
+You need **Node.js 20.19+ or 22.12+** (`.nvmrc` says 22).
 
 ```bash
 npm install
@@ -31,12 +76,62 @@ npm run dev
 
 Then open http://localhost:5173.
 
-Other scripts: `npm run lint`, `npm run build`, `npm run preview`, `npm run format`.
+| Script            | What it does                       |
+| ----------------- | ---------------------------------- |
+| `npm run dev`     | Local dev server with hot reload   |
+| `npm run lint`    | ESLint                             |
+| `npm run build`   | Type-check and production build    |
+| `npm run preview` | Serve the production build locally |
+| `npm run format`  | Format all files with Prettier     |
+
+## Project structure
+
+```
+src/
+  config.ts        brand name, tagline, colors, prices (one place)
+  i18n/            ky.ts (default) and ru.ts with all UI text
+  data/            typed mock data: questions, tutors, groups, packages, student
+  lib/             helpers: storage, price format, scoring, dates, validation
+  state/           app state (profile, diagnostic, purchase) saved in localStorage
+  components/ui/   reusable UI: Button, Card, Badge, Modal, inputs…
+  components/      feature components: charts, cards, Telegram preview, QR…
+  pages/           one file per route
+docs/
+  PROGRESS.md      roadmap checklist
+  screenshots/     images used in this README
+```
+
+## What's mocked
+
+- **Accounts:** sign-up only saves to the browser. No login, no server.
+- **Payments:** the checkout never charges anything. The QR code is a demo pattern.
+- **Score prediction:** a simple formula over 15 questions, not calibrated on real ORT data.
+- **Parent reports:** a preview of what a Telegram/WhatsApp message would look like. Nothing is sent.
+- **Tutors, students, groups:** invented people with initials avatars (no real photos).
+- **Dates:** the demo "today" is fixed to 7 December 2026.
+
+## Deploy to Vercel
+
+The repo is ready for Vercel: `vercel.json` sets the Vite build and sends every route to
+`index.html`, so deep links like `/results` work after a page reload.
+
+1. Go to [vercel.com](https://vercel.com) and **sign up / log in with GitHub**.
+2. Click **Add New… → Project**.
+3. Find **AsmanPrep** in the list and click **Import**.
+   If it's not listed, click **Adjust GitHub App Permissions** and give Vercel access to the repo.
+4. Check the settings (they are filled in automatically):
+   - Framework Preset: **Vite**
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+5. Click **Deploy**. After about a minute you get a link like `asmanprep.vercel.app`.
+
+**Automatic deploys:** from now on, every push to `main` deploys to the live site on its own.
+Pushes to other branches and pull requests get their own preview link.
+
+**Before a real launch:** remove the `<meta name="robots" content="noindex">` line from
+`index.html` so search engines can find the site.
 
 ## Status
 
-🚧 In progress — scaffold done. See [docs/PROGRESS.md](docs/PROGRESS.md) for the roadmap checklist.
-
-## Project notes
-
-See [CLAUDE.md](CLAUDE.md) for the full project context, exam facts and working rules.
+✅ Prototype complete. See [docs/PROGRESS.md](docs/PROGRESS.md) for the roadmap checklist and
+[CLAUDE.md](CLAUDE.md) for the full project context, exam facts and working rules.
