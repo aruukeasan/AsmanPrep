@@ -15,7 +15,7 @@ const screens = [
 
 export default function LandingPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16">
+    <div className="mx-auto max-w-3xl px-4 py-16">
       <h1 className="text-3xl font-bold text-slate-900">AsmanPrep</h1>
       <p className="mt-2 text-slate-600">Scaffold — all screens:</p>
       <ul className="mt-6 grid gap-2 sm:grid-cols-2">
@@ -30,6 +30,6 @@ export default function LandingPage() {
           </li>
         ))}
       </ul>
-    </main>
+    </div>
   );
 }
