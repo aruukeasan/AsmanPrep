@@ -35,3 +35,27 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [ ] **B6. Telegram bot (aiogram):** weekly parent reports and lesson reminders
 - [ ] **B7. Payments:** manual confirmation in the admin first, then a local provider
 - [ ] **B8. Server hosting:** PostgreSQL + backend deployed (Render or Railway), auto-deploy from GitHub
+
+### 3-week schedule (from 2026-12-10, ~2 h/day, 6 days/week)
+
+Goal: a real working platform (logins, saved results, parent view + Telegram report, tutor panel,
+manual payments, online with PostgreSQL). Not in scope yet: real payment provider, score calibration, mobile app.
+
+| Week | Days | Work                                                |
+| ---- | ---- | --------------------------------------------------- |
+| 1    | 1    | Merge B1; owner runs backend locally in VS Code     |
+| 1    | 2    | Owner: Django tutorial parts 1–2                    |
+| 1    | 3–4  | B2 (owner writes the `catalog` app)                 |
+| 1    | 5    | B3                                                  |
+| 1    | 6    | B8 early: backend + PostgreSQL online               |
+| 2    | 1–3  | B4 (login, roles, parent ↔ child link, permissions) |
+| 2    | 4–5  | B5 + dashboard and parent page on real data         |
+| 2    | 6    | Catch-up + tests                                    |
+| 3    | 1    | Tutor panel on real data                            |
+| 3    | 2–3  | B6 Telegram bot                                     |
+| 3    | 4    | B7 manual payments                                  |
+| 3    | 5    | Privacy policy, parent consent, remove demo labels  |
+| 3    | 6    | Test with 3–5 real students/parents, fix issues     |
+
+If time runs short, cut in this order: Telegram reminders, then tutor homework. Login, saved results
+and the parent view are the core.
