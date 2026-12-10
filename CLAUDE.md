@@ -138,4 +138,7 @@ See `docs/PROGRESS.md`: steps 0–15 (website prototype) and the Python backend 
 Prototype complete (steps 0–15). Deploys on Vercel via `vercel.json` (SPA rewrites to `index.html`).
 README has deploy steps and screenshots (`docs/screenshots/`). Remove the `noindex` meta in
 `frontend/index.html` before a real launch.
-Backend: step 1 done (Django project, custom user model, admin, `/api/health/`).
+Backend: B1–B2 done (Django project, custom user model, admin, `/api/health/`; `catalog` app with
+Topic, Passage, Question + AnswerOption, Tutor, StudyGroup, Package + PackageFeature, and
+`python manage.py load_demo_data`, which loads `catalog/demo_data.json`, a copy of the website's mock data).
+On Windows this machine runs Python as `py` (3.13); Node is not installed here.
