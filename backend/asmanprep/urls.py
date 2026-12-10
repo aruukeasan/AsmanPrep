@@ -3,6 +3,7 @@
 from django.contrib import admin
 from django.urls import path
 
+from catalog.views import content
 from core.views import health
 
 admin.site.site_header = "AsmanPrep — админка"
@@ -12,4 +13,5 @@ admin.site.index_title = "Управление платформой"
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/health/", health, name="health"),
+    path("api/content/", content, name="content"),
 ]

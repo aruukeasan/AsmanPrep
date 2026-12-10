@@ -60,16 +60,23 @@ export const groups: Group[] = [
 
 export const groupsById: Record<string, Group> = Object.fromEntries(groups.map((g) => [g.id, g]));
 
-/** Pick a math group for a predicted score (non-regions groups by level). */
-export function recommendGroup(predictedScore: number): Group {
-  const regular = groups.filter((g) => g.subject === 'math' && !g.regions);
+/**
+ * Pick a math group for a predicted score (non-regions groups by level).
+ * Falls back to the closest level, or undefined if there are no math groups at all.
+ */
+export function recommendGroup(all: Group[], predictedScore: number): Group | undefined {
+  const regular = all.filter((g) => g.subject === 'math' && !g.regions);
   return (
     regular.find((g) => predictedScore >= g.targetRange[0] && predictedScore <= g.targetRange[1]) ??
-    regular[1]
+    [...regular].sort(
+      (a, b) =>
+        Math.abs(predictedScore - (a.targetRange[0] + a.targetRange[1]) / 2) -
+        Math.abs(predictedScore - (b.targetRange[0] + b.targetRange[1]) / 2),
+    )[0]
   );
 }
 
-/** Monthly price of a group (by level; regions groups have one cheaper price). */
+/** Monthly price of a group: from the admin if set, else by level (regions groups are cheaper). */
 export function groupPrice(g: Group): number {
-  return g.regions ? prices.groupRegions : prices.group.byLevel[g.level];
+  return g.monthlyPrice ?? (g.regions ? prices.groupRegions : prices.group.byLevel[g.level]);
 }

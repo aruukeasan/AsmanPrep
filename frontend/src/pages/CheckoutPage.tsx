@@ -10,15 +10,8 @@ import Checkbox from '../components/ui/Checkbox';
 import ChoiceGroup from '../components/ui/ChoiceGroup';
 import Input from '../components/ui/Input';
 import { prices } from '../config';
-import {
-  groupPrice,
-  groupsById,
-  packagesById,
-  recommendGroup,
-  tutorsById,
-  type Group,
-  type PackageId,
-} from '../data';
+import { diagnosticQuestionsFor, useContent } from '../content/context';
+import { groupPrice, recommendGroup, tutorHourlyRate, type Group, type PackageId } from '../data';
 import { fmt, useI18n, useLocalize } from '../i18n/context';
 import { cn } from '../lib/cn';
 import { formatPrice } from '../lib/format';
@@ -111,6 +104,8 @@ export default function CheckoutPage() {
   const C = t.checkout;
   const labels = useGroupLabels();
   const { state, update } = useApp();
+  const content = useContent();
+  const { groupsById, packagesById, tutorsById } = content;
 
   const [billing, setBilling] = useState<Billing>('month');
   const [installments, setInstallments] = useState(false);
@@ -124,7 +119,34 @@ export default function CheckoutPage() {
 
   const pkg = packagesById[packageId as PackageId];
 
-  if (!pkg) {
+  // Resolve what exactly is being bought.
+  const isGroup = pkg?.id === 'group' || pkg?.id === 'group-regions';
+  let group: Group | undefined;
+  if (pkg && isGroup) {
+    const requested = groupsById[params.get('group') ?? ''];
+    const fits = requested && Boolean(requested.regions) === (pkg.id === 'group-regions');
+    const diagnosticQuestions = state.diagnostic?.finishedAt
+      ? diagnosticQuestionsFor(state.diagnostic, content)
+      : null;
+    const predicted =
+      state.diagnostic && diagnosticQuestions
+        ? scoreDiagnostic(state.diagnostic.answers, diagnosticQuestions).point
+        : 140;
+    group = fits
+      ? requested
+      : pkg.id === 'group-regions'
+        ? content.groups.find((g) => g.regions)
+        : recommendGroup(content.groups, predicted);
+  }
+  const tutor =
+    pkg?.id === 'one-on-one'
+      ? (tutorsById[params.get('tutor') ?? ''] ?? tutorsById.aibek ?? content.tutors[0])
+      : group
+        ? tutorsById[group.tutorId]
+        : undefined;
+
+  // Unknown package, or nothing to buy right now (e.g. no open group or no tutor).
+  if (!pkg || (isGroup && !group) || (pkg.id === 'one-on-one' && !tutor)) {
     return (
       <Container className="py-16 text-center">
         <h1 className="text-2xl font-bold text-slate-900">{C.unknown}</h1>
@@ -147,29 +169,8 @@ export default function CheckoutPage() {
     );
   }
 
-  // Resolve what exactly is being bought.
-  const isGroup = pkg.id === 'group' || pkg.id === 'group-regions';
-  let group: Group | undefined;
-  if (isGroup) {
-    const requested = groupsById[params.get('group') ?? ''];
-    const fits = requested && Boolean(requested.regions) === (pkg.id === 'group-regions');
-    group = fits
-      ? requested
-      : pkg.id === 'group-regions'
-        ? groupsById['math-regions']
-        : recommendGroup(
-            state.diagnostic?.finishedAt ? scoreDiagnostic(state.diagnostic.answers).point : 140,
-          );
-  }
-  const tutor =
-    pkg.id === 'one-on-one'
-      ? (tutorsById[params.get('tutor') ?? ''] ?? tutorsById.aibek)
-      : group
-        ? tutorsById[group.tutorId]
-        : undefined;
-
   const monthly = group ? groupPrice(group) : 0;
-  const hourly = tutor ? (prices.oneOnOne.byTutor[tutor.id] ?? prices.oneOnOne.standard) : 0;
+  const hourly = tutor ? tutorHourlyRate(tutor) : 0;
   const total =
     pkg.id === 'pass'
       ? pkg.price

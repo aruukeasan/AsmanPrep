@@ -11,7 +11,8 @@ import ChoiceGroup from '../components/ui/ChoiceGroup';
 import Input from '../components/ui/Input';
 import Modal from '../components/ui/Modal';
 import { prices } from '../config';
-import { groupPrice, groups, tutorsById, type Tutor } from '../data';
+import { useContent } from '../content/context';
+import { groupPrice, tutorHourlyRate, type Tutor } from '../data';
 import { fmt, useI18n, useLocalize } from '../i18n/context';
 import { useDateFormat } from '../lib/date';
 import { formatPrice } from '../lib/format';
@@ -129,6 +130,7 @@ export default function TutorProfilePage() {
   const P = t.profile;
   const [trialOpen, setTrialOpen] = useState(false);
   const [videoNote, setVideoNote] = useState(false);
+  const { groups, tutorsById } = useContent();
   const tutor = tutorsById[tutorId];
 
   if (!tutor) {
@@ -143,7 +145,7 @@ export default function TutorProfilePage() {
   }
 
   const tutorGroups = groups.filter((g) => g.tutorId === tutor.id);
-  const hourly = prices.oneOnOne.byTutor[tutor.id] ?? prices.oneOnOne.standard;
+  const hourly = tutorHourlyRate(tutor);
   const packTotal = hourly * prices.oneOnOne.packSize;
   const available = tutor.subjects.includes('math');
 

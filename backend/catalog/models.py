@@ -249,12 +249,13 @@ class Tutor(models.Model):
     headline_ru = models.CharField("коротко о себе (рус.)", max_length=200)
     bio_ky = models.TextField("о себе (кырг.)")
     bio_ru = models.TextField("о себе (рус.)")
+    order = models.PositiveSmallIntegerField("порядок на сайте", default=0)
     is_active = models.BooleanField("показывать на сайте", default=True)
 
     class Meta:
         verbose_name = "тьютор"
         verbose_name_plural = "тьюторы"
-        ordering = ["name"]
+        ordering = ["order", "name"]
 
     def __str__(self):
         return self.name
@@ -300,7 +301,7 @@ class StudyGroup(models.Model):
     class Meta:
         verbose_name = "учебная группа"
         verbose_name_plural = "учебные группы"
-        ordering = ["subject", "level", "code"]
+        ordering = ["subject", "is_regions", "level", "code"]
 
     def __str__(self):
         return f"{self.code} ({self.get_subject_display()}, уровень {self.level})"

@@ -8,7 +8,9 @@ import Modal from '../components/ui/Modal';
 import ProgressBar from '../components/ui/ProgressBar';
 import Select from '../components/ui/Select';
 import { brand, colors, prices } from '../config';
-import { demoStudent, diagnosticQuestions, groups, packages, questions, tutors } from '../data';
+import { API_URL } from '../content/api';
+import { useContent } from '../content/context';
+import { demoStudent } from '../data';
 import { formatPrice } from '../lib/format';
 
 /** Internal design-system showcase (English only on purpose — it is a developer page). */
@@ -24,6 +26,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export default function DevPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [region, setRegion] = useState('');
+  const { source, questions, diagnosticQuestions, tutors, groups, packages } = useContent();
 
   return (
     <Container className="space-y-12 py-10">
@@ -123,7 +126,18 @@ export default function DevPage() {
         </div>
       </Section>
 
-      <Section title="Mock data (src/data)">
+      <Section title="Content">
+        <p className="text-sm text-slate-600">
+          Source:{' '}
+          <Badge tone={source === 'server' ? 'success' : 'neutral'}>
+            {source === 'server' ? `server (${API_URL})` : 'demo data (src/data)'}
+          </Badge>
+          {source === 'demo' && API_URL && (
+            <span className="ml-2 text-amber-700">
+              Server at {API_URL} did not answer: see the browser console.
+            </span>
+          )}
+        </p>
         <div className="grid gap-3 text-sm sm:grid-cols-3">
           <Card>
             <div className="text-2xl font-bold">{questions.length}</div>

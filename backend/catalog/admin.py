@@ -134,11 +134,20 @@ class TutorForm(forms.ModelForm):
 @admin.register(Tutor)
 class TutorAdmin(admin.ModelAdmin):
     form = TutorForm
-    list_display = ("name", "ort_score", "subject_names", "rating", "hourly_rate", "is_active")
+    list_display = (
+        "name",
+        "ort_score",
+        "subject_names",
+        "rating",
+        "hourly_rate",
+        "order",
+        "is_active",
+    )
+    list_editable = ("order",)
     list_filter = ("is_active",)
     search_fields = ("name", "code", "city_ru", "city_ky")
     fieldsets = (
-        (None, {"fields": ("code", "name", "user", "is_active")}),
+        (None, {"fields": ("code", "name", "user", "order", "is_active")}),
         ("Аватар", {"fields": (("initials", "avatar_class"),)}),
         (
             "ОРТ и учёба",

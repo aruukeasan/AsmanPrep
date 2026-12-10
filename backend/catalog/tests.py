@@ -1,4 +1,5 @@
 import datetime
+import json
 from io import StringIO
 
 from django.core.exceptions import ValidationError
@@ -8,6 +9,7 @@ from django.urls import reverse
 
 from accounts.models import User
 
+from .management.commands.load_demo_data import DATA_FILE
 from .models import (
     AnswerOption,
     Package,
@@ -222,3 +224,76 @@ class AdminPagesTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Нужно ровно 5 вариантов")
         self.assertFalse(Question.objects.filter(code="q99").exists())
+
+
+class ContentApiTests(TestCase):
+    """GET /api/content/ gives the website exactly the shapes it already uses."""
+
+    def setUp(self):
+        call_command("load_demo_data", stdout=StringIO())
+
+    def get(self, **headers):
+        response = self.client.get(reverse("content"), headers=headers)
+        self.assertEqual(response.status_code, 200)
+        return response
+
+    def assert_matches_website_data(self, api_items, website_items):
+        api_by_id = {item["id"]: item for item in api_items}
+        self.assertEqual(set(api_by_id), {item["id"] for item in website_items})
+        for expected in website_items:
+            actual = api_by_id[expected["id"]]
+            for key, value in expected.items():
+                with self.subTest(id=expected["id"], field=key):
+                    self.assertEqual(actual[key], value)
+
+    def test_round_trip_matches_the_website_mock_data(self):
+        """Demo data in → API out: same values as frontend/src/data (via demo_data.json)."""
+        data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        content = self.get().json()
+        for name in ("questions", "passages", "tutors", "groups", "packages"):
+            self.assert_matches_website_data(content[name], data[name])
+        self.assertEqual(content["diagnosticQuestionIds"], data["diagnostic_question_ids"])
+
+    def test_keeps_the_website_order(self):
+        data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        content = self.get().json()
+        for name in ("tutors", "packages", "groups"):
+            with self.subTest(name=name):
+                self.assertEqual(
+                    [item["id"] for item in content[name]], [item["id"] for item in data[name]]
+                )
+
+    def test_includes_prices_from_the_admin(self):
+        content = self.get().json()
+        groups = {g["id"]: g for g in content["groups"]}
+        tutors = {t["id"]: t for t in content["tutors"]}
+        self.assertEqual(groups["math-regions"]["monthlyPrice"], 1500)
+        self.assertEqual(tutors["timur"]["hourlyRate"], 500)
+
+    def test_hides_unpublished_and_inactive_items(self):
+        Question.objects.filter(code="q01").update(is_published=False)
+        Tutor.objects.filter(code="nurlan").update(is_active=False)
+        Package.objects.filter(code="pass").update(is_active=False)
+        content = self.get().json()
+        self.assertNotIn("q01", [q["id"] for q in content["questions"]])
+        self.assertNotIn("q01", content["diagnosticQuestionIds"])
+        self.assertNotIn("nurlan", [t["id"] for t in content["tutors"]])
+        # Nurlan's group disappears with him, so no group points to a missing tutor.
+        self.assertNotIn("math-l3", [g["id"] for g in content["groups"]])
+        self.assertNotIn("pass", [p["id"] for p in content["packages"]])
+
+    def test_does_few_database_queries(self):
+        # A fixed number, no matter how many questions there are.
+        with self.assertNumQueries(7):
+            self.get()
+
+    def test_website_on_localhost_may_read_it(self):
+        response = self.get(origin="http://localhost:5173")
+        self.assertEqual(response["Access-Control-Allow-Origin"], "http://localhost:5173")
+
+    def test_unknown_website_may_not_read_it(self):
+        response = self.get(origin="https://evil.example")
+        self.assertNotIn("Access-Control-Allow-Origin", response)
+
+    def test_only_get_is_allowed(self):
+        self.assertEqual(self.client.post(reverse("content")).status_code, 405)

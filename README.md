@@ -3,7 +3,8 @@
 **AsmanPrep** (Kyrgyz _асман_, "sky") is a clickable prototype of an exam-prep platform for the
 **ORT**, Kyrgyzstan's national university entrance test.
 
-> ⚠️ Prototype with demo data only. There is no backend, no real accounts and no real payments.
+> ⚠️ Prototype. The live site uses built-in demo data; a Python backend is being built
+> (questions, tutors, groups and packages already come from it locally). No real accounts or payments yet.
 > All test questions are original. None are copied from real ORT tests.
 
 ## The idea
@@ -100,10 +101,25 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 python manage.py migrate
 python manage.py createsuperuser
+python manage.py load_demo_data
 python manage.py runserver
 ```
 
 Then open http://localhost:8000/admin/ and log in.
+
+### Website + backend together
+
+By default the website uses its built-in demo data. To load questions, tutors, groups and
+packages from your local backend instead:
+
+1. Copy `frontend/.env.example` to `frontend/.env.local` (it already says
+   `VITE_API_URL=http://localhost:8000`).
+2. Start the backend (`python manage.py runserver`) and then the website (`npm run dev`).
+3. Open http://localhost:5173/dev: under **Content** it says `server` when it worked.
+   Change a tutor's text in the admin, reload the website, and you'll see it.
+
+If the backend is off or slow, the website quietly falls back to the demo data
+(the reason is in the browser console).
 
 ## Project structure
 
@@ -136,6 +152,7 @@ docs/
 - **Score prediction:** a simple formula over 15 questions, not calibrated on real ORT data.
 - **Parent reports:** a preview of what a Telegram/WhatsApp message would look like. Nothing is sent.
 - **Tutors, students, groups:** invented people with initials avatars (no real photos).
+  The dashboard, parent report and tutor panel show a fixed demo student until real logins exist.
 - **Dates:** the demo "today" is fixed to 7 December 2026.
 
 ## Deploy to Vercel
@@ -161,6 +178,7 @@ Pushes to other branches and pull requests get their own preview link.
 
 ## Status
 
-✅ Website prototype complete. 🚧 Python backend: step 1 (Django project, user model, admin) done.
+✅ Website prototype complete. 🚧 Python backend: B1–B3 done (Django project, catalog in the admin,
+`/api/content/` used by the website).
 See [docs/PROGRESS.md](docs/PROGRESS.md) for the roadmap checklist and
 [CLAUDE.md](CLAUDE.md) for the full project context, exam facts and working rules.

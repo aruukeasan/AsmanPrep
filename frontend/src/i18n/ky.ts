@@ -23,6 +23,7 @@ const ky = {
     perHour: 'саатына',
     demoBadge: 'Прототип — демо маалыматтар',
     placeholder: 'Бул бет кийинки кадамда даярдалат.',
+    loading: 'Жүктөлүүдө…', // TODO: native check
   },
   nav: {
     main: 'Негизги меню',

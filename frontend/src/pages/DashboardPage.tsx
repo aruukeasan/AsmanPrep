@@ -3,6 +3,7 @@ import ScoreLineChart from '../components/charts/ScoreLineChart';
 import Container from '../components/layout/Container';
 import Icon, { type IconName } from '../components/Icon';
 import PracticeModal from '../components/PracticeModal';
+import { useContent } from '../content/context';
 import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
@@ -14,7 +15,6 @@ import {
   demoStudent,
   groupsById,
   ORT_DATE,
-  questions,
   sections,
   topics,
   type TeachingLang,
@@ -65,6 +65,8 @@ export default function DashboardPage() {
   const date = useDateFormat();
   const groupLabels = useGroupLabels();
   const { state } = useApp();
+  // The dashboard shows the demo student; practice questions come from the server.
+  const { questions } = useContent();
   const [practiceTopic, setPracticeTopic] = useState<TopicId | null>(null);
   const [joinOpen, setJoinOpen] = useState(false);
 

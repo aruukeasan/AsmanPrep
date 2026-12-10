@@ -1,5 +1,6 @@
 import { exam } from '../config';
-import { comparisonOptions, passagesById, type Question, type TeachingLang } from '../data';
+import { useContent } from '../content/context';
+import { comparisonOptions, type Question, type TeachingLang } from '../data';
 import { useI18n } from '../i18n/context';
 import { cn } from '../lib/cn';
 import Icon from './Icon';
@@ -27,6 +28,7 @@ export default function QuestionView({
 }: Props) {
   const { t, lang } = useI18n();
   const D = t.diagnostic;
+  const { passagesById } = useContent();
   const options = q.type === 'comparison' ? comparisonOptions : (q.options ?? []);
   const passage = q.passageId ? passagesById[q.passageId] : undefined;
   const name = `q-${q.id}`;
