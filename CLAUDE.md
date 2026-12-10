@@ -5,12 +5,28 @@ Read it first, then check `docs/PROGRESS.md` for what's done and what's next.
 
 ## What it is
 
-"AsmanPrep" (Асман, Kyrgyz for "sky") is a **clickable prototype** of an ORT prep platform.
+"AsmanPrep" (Асман, Kyrgyz for "sky") is an ORT prep platform: a finished clickable prototype,
+now growing into a real product as the owner's pet project.
 The ORT (Общереспубликанское тестирование / Жалпы республикалык тестирлөө) is Kyrgyzstan's
 national university and college entrance test.
 
-- Mock data only: **no backend, no real auth, no real payments.**
-- It must look polished and real, and work end-to-end.
+- The website still runs on mock data (no real auth or payments yet).
+- A Python/Django backend is being added step by step (see `docs/PROGRESS.md`, phase 2).
+- Everything must look polished and real, and work end-to-end.
+
+## Links
+
+- Live website: https://asman-prep.vercel.app/ (Vercel, auto-deploys from `main`)
+- Repo: https://github.com/aruukeasan/AsmanPrep
+- Sponsor pitch deck (Russian, 10 slides): https://claude.ai/artifact/WKqyCYWiH1zRvRLcGWZvsE
+  Its ask figures (1.5 mln som pilot, 150 students, 12 tutors) are estimates, not facts.
+
+## Working with the owner
+
+- The owner is learning to code through this project. Explain what you did and why, in plain
+  words; suggest small things they can try themselves.
+- Small steps: one feature per branch, checked on its preview link before merging.
+- The owner chose Python (Django) for the backend; the website stays React/TypeScript.
 
 ## Positioning (shape the whole product around this)
 
