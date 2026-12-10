@@ -28,7 +28,7 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 ## Phase 2 — Python backend (Django)
 
 - [x] **B1. Backend setup:** website moved to `frontend/`; Django project in `backend/` with custom user model (roles), admin panel in Russian, `/api/health/`, tests, ruff
-- [ ] **B2. Database tables + admin:** questions, tutors, groups, packages as Django models; manage them in the admin
+- [x] **B2. Database tables + admin:** questions, tutors, groups, packages as Django models; manage them in the admin; `load_demo_data` fills them with the website's demo content
 - [ ] **B3. API:** website loads questions, tutors and packages from the Python server
 - [ ] **B4. Login and roles:** real sign-up/login for students, parents, tutors
 - [ ] **B5. Saving results:** diagnostic results and dashboard history stored on the server

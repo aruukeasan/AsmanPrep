@@ -44,6 +44,14 @@ python manage.py migrate
 python manage.py createsuperuser
 ```
 
+**6. Fill it with the demo content** (the same questions, tutors, groups and packages as the website):
+
+```bash
+python manage.py load_demo_data
+```
+
+Safe to run again: it updates what's there and never makes duplicates.
+
 ## Every day
 
 ```bash
@@ -60,6 +68,7 @@ python manage.py runserver
 | `python manage.py runserver`      | Start the server                                 |
 | `python manage.py makemigrations` | After you change `models.py`: prepare the change |
 | `python manage.py migrate`        | Apply database changes                           |
+| `python manage.py load_demo_data` | Load the website's demo content into the database |
 | `python manage.py test`           | Run the tests                                    |
 | `python manage.py check`          | Look for setup problems                          |
 | `ruff check .`                    | Find code problems (like ESLint)                 |
@@ -72,6 +81,7 @@ python manage.py runserver
 | `asmanprep/` | Settings (`settings.py`) and the list of addresses (`urls.py`)   |
 | `accounts/`  | Users: students, parents, tutors (`models.py`), their admin page |
 | `core/`      | Small shared pieces, like the `/api/health/` check               |
+| `catalog/`   | Questions, topics, tutors, study groups, packages; demo data      |
 
 Each Django "app" folder has the same files:
 `models.py` (database tables), `views.py` (what the server answers),
