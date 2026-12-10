@@ -1,0 +1,15 @@
+"""Which address opens which page on the server."""
+
+from django.contrib import admin
+from django.urls import path
+
+from core.views import health
+
+admin.site.site_header = "AsmanPrep — админка"
+admin.site.site_title = "AsmanPrep"
+admin.site.index_title = "Управление платформой"
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/health/", health, name="health"),
+]
