@@ -34,3 +34,11 @@ Thumbs.db
 # Test / tooling
 coverage/
 *.tsbuildinfo
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+backend/db.sqlite3
+backend/staticfiles/

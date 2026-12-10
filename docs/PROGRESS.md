@@ -24,3 +24,14 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [x] **13. Tutor panel:** group roster with latest score and weak topics, attendance marking, homework assignment
 - [x] **14. Polish:** 375px + desktop check; layout, contrast, form labels, keyboard navigation, console errors; prices with spaces
 - [x] **15. Deploy prep:** Vercel-ready, README deploy steps + screenshots section, instructions for auto-deploy on push
+
+## Phase 2 — Python backend (Django)
+
+- [x] **B1. Backend setup:** website moved to `frontend/`; Django project in `backend/` with custom user model (roles), admin panel in Russian, `/api/health/`, tests, ruff
+- [ ] **B2. Database tables + admin:** questions, tutors, groups, packages as Django models; manage them in the admin
+- [ ] **B3. API:** website loads questions, tutors and packages from the Python server
+- [ ] **B4. Login and roles:** real sign-up/login for students, parents, tutors
+- [ ] **B5. Saving results:** diagnostic results and dashboard history stored on the server
+- [ ] **B6. Telegram bot (aiogram):** weekly parent reports and lesson reminders
+- [ ] **B7. Payments:** manual confirmation in the admin first, then a local provider
+- [ ] **B8. Server hosting:** PostgreSQL + backend deployed (Render or Railway), auto-deploy from GitHub

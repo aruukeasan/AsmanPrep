@@ -63,13 +63,17 @@ Use the **KG / RU** switch in the header to change language. Your progress is sa
 
 ## Tech
 
-React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router · Recharts · ESLint · Prettier
+- **Website (`frontend/`):** React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router · Recharts · ESLint · Prettier
+- **Backend (`backend/`):** Python · Django · Django Admin · ruff (in progress, see below)
 
 ## Run locally
 
-You need **Node.js 20.19+ or 22.12+** (`.nvmrc` says 22).
+### Website
+
+You need **Node.js 20.19+ or 22.12+** (`frontend/.nvmrc` says 22).
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
@@ -84,21 +88,45 @@ Then open http://localhost:5173.
 | `npm run preview` | Serve the production build locally |
 | `npm run format`  | Format all files with Prettier     |
 
+### Backend
+
+You need **Python 3.12+**. Step-by-step instructions (Windows and macOS) are in
+[backend/README.md](backend/README.md). In short:
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Then open http://localhost:8000/admin/ and log in.
+
 ## Project structure
 
 ```
-src/
-  config.ts        brand name, tagline, colors, prices (one place)
-  i18n/            ky.ts (default) and ru.ts with all UI text
-  data/            typed mock data: questions, tutors, groups, packages, student
-  lib/             helpers: storage, price format, scoring, dates, validation
-  state/           app state (profile, diagnostic, purchase) saved in localStorage
-  components/ui/   reusable UI: Button, Card, Badge, Modal, inputs…
-  components/      feature components: charts, cards, Telegram preview, QR…
-  pages/           one file per route
+frontend/              the website (runs in the browser)
+  index.html           the one HTML file (React fills it)
+  src/
+    config.ts          brand name, tagline, colors, prices (one place)
+    i18n/              ky.ts (default) and ru.ts with all UI text
+    data/              typed mock data: questions, tutors, groups, packages, student
+    lib/               helpers: storage, price format, scoring, dates, validation
+    state/             app state (profile, diagnostic, purchase) saved in localStorage
+    components/ui/     reusable UI: Button, Card, Badge, Modal, inputs…
+    components/        feature components: charts, cards, Telegram preview, QR…
+    pages/             one file per route
+backend/               the server (Python + Django)
+  manage.py            Django's control tool
+  asmanprep/           project settings and URL list
+  accounts/            users: students, parents, tutors (custom User model)
+  core/                small shared things, e.g. /api/health/
 docs/
-  PROGRESS.md      roadmap checklist
-  screenshots/     images used in this README
+  PROGRESS.md          roadmap checklist
+  screenshots/         images used in this README
 ```
 
 ## What's mocked
@@ -112,8 +140,9 @@ docs/
 
 ## Deploy to Vercel
 
-The repo is ready for Vercel: `vercel.json` sets the Vite build and sends every route to
-`index.html`, so deep links like `/results` work after a page reload.
+The repo is ready for Vercel: `vercel.json` builds the website from the `frontend/` folder and
+sends every route to `index.html`, so deep links like `/results` work after a page reload.
+The backend is not on Vercel; it will get its own hosting.
 
 1. Go to [vercel.com](https://vercel.com) and **sign up / log in with GitHub**.
 2. Click **Add New… → Project**.
@@ -121,17 +150,17 @@ The repo is ready for Vercel: `vercel.json` sets the Vite build and sends every 
    If it's not listed, click **Adjust GitHub App Permissions** and give Vercel access to the repo.
 4. Check the settings (they are filled in automatically):
    - Framework Preset: **Vite**
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
+   - Root Directory: leave it as the repo root (`vercel.json` points to `frontend/`)
 5. Click **Deploy**. After about a minute you get a link like `asmanprep.vercel.app`.
 
 **Automatic deploys:** from now on, every push to `main` deploys to the live site on its own.
 Pushes to other branches and pull requests get their own preview link.
 
 **Before a real launch:** remove the `<meta name="robots" content="noindex">` line from
-`index.html` so search engines can find the site.
+`frontend/index.html` so search engines can find the site.
 
 ## Status
 
-✅ Prototype complete. See [docs/PROGRESS.md](docs/PROGRESS.md) for the roadmap checklist and
+✅ Website prototype complete. 🚧 Python backend: step 1 (Django project, user model, admin) done.
+See [docs/PROGRESS.md](docs/PROGRESS.md) for the roadmap checklist and
 [CLAUDE.md](CLAUDE.md) for the full project context, exam facts and working rules.

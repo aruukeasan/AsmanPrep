@@ -37,7 +37,14 @@ Write ORIGINAL questions. **Never copy real ORT tests.**
 
 ## Tech
 
-- React + Vite + TypeScript + Tailwind CSS + React Router + Recharts. ESLint + Prettier.
+The repo has two parts: `frontend/` (the website) and `backend/` (Python server).
+All frontend paths below (`src/...`) are inside `frontend/`.
+
+- Backend: Python 3.12+, Django, Django Admin, ruff. Custom user model `accounts.User`
+  (roles: student, parent, tutor, staff). SQLite locally; PostgreSQL planned for the server.
+  Settings for the server come from environment variables (`backend/.env.example`), never committed.
+  The owner chose Python for the backend: keep backend code in Python.
+- Frontend: React + TypeScript + Tailwind CSS + React Router + Recharts. ESLint + Prettier.
 - Mock data in `src/data` (typed).
 - App state in React context; persist demo progress in localStorage **wrapped in try/catch**.
 - i18n: Kyrgyz (default) and Russian. **All UI text lives in translation files.**
@@ -60,6 +67,8 @@ Write ORIGINAL questions. **Never copy real ORT tests.**
 
 ## Commands
 
+Website (run inside `frontend/`):
+
 ```bash
 npm install       # install dependencies
 npm run dev       # local dev server (http://localhost:5173)
@@ -68,15 +77,28 @@ npm run build     # type-check + production build
 npm run format    # Prettier
 ```
 
+Backend (run inside `backend/`, with the `.venv` activated):
+
+```bash
+pip install -r requirements-dev.txt
+python manage.py migrate          # create/update database tables
+python manage.py runserver        # server at http://localhost:8000 (admin at /admin/)
+python manage.py test             # tests
+ruff check . && ruff format .     # lint + format
+```
+
 ## Working rules (follow for EVERY step)
 
 1. Before starting a batch of work, show a short plan (file structure + order of steps).
    Continue without waiting unless something is unclear or risky; then ask.
 2. For each roadmap step:
    - Build it.
-   - Run `npm run lint` and `npm run build`; fix all errors before moving on.
+   - Run checks for what changed and fix all errors: frontend `npm run lint` + `npm run build`;
+     backend `ruff check .`, `ruff format --check .`, `python manage.py test`, `python manage.py check`.
    - Tick the step in `docs/PROGRESS.md`.
-   - Commit with a clear conventional message (`feat:`, `fix:`, `chore:`, `docs:`) and push to `main`.
+   - Commit with a clear conventional message (`feat:`, `fix:`, `chore:`, `docs:`).
+     Work on a feature branch (`feature/<name>`), push it, and merge to `main` via a pull request
+     once the owner has checked it.
    - Write a SHORT summary:
 
      **Step N — <name>** ✅
@@ -93,10 +115,11 @@ npm run format    # Prettier
 
 ## Roadmap
 
-See `docs/PROGRESS.md` for the full checklist (steps 0–15).
+See `docs/PROGRESS.md`: steps 0–15 (website prototype) and the Python backend phase.
 
 ## Status
 
 Prototype complete (steps 0–15). Deploys on Vercel via `vercel.json` (SPA rewrites to `index.html`).
 README has deploy steps and screenshots (`docs/screenshots/`). Remove the `noindex` meta in
-`index.html` before a real launch.
+`frontend/index.html` before a real launch.
+Backend: step 1 done (Django project, custom user model, admin, `/api/health/`).
