@@ -87,7 +87,9 @@ npm run format    # Prettier
 3. Keep summaries short and simple. The owner is learning: plain words, no long code dumps.
 4. If a push fails (auth, remote not set), stop and tell the owner exactly what to run to fix it.
 5. Never use real people's photos or real ORT test content. All questions must be original.
-6. At the very end: final summary (what's built, how to run locally, what's mocked, 5 next-step ideas).
+6. Commit messages: NO "Co-Authored-By", "Claude-Session" or "Generated with Claude Code" lines, in commits or PR descriptions.
+   Commits are authored as the owner (aruukeasan).
+7. At the very end: final summary (what's built, how to run locally, what's mocked, 5 next-step ideas).
 
 ## Roadmap
 
