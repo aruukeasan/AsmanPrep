@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import '@fontsource-variable/manrope';
 import './index.css';
 import App from './App';
+import { AuthProvider } from './auth/AuthProvider';
 import { ContentProvider } from './content/ContentProvider';
 import { I18nProvider } from './i18n/I18nProvider';
 import { AppProvider } from './state/AppProvider';
@@ -13,9 +14,11 @@ createRoot(document.getElementById('root')!).render(
     <I18nProvider>
       <ContentProvider>
         <AppProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
+          <AuthProvider>
+            <BrowserRouter>
+              <App />
+            </BrowserRouter>
+          </AuthProvider>
         </AppProvider>
       </ContentProvider>
     </I18nProvider>

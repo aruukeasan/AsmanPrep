@@ -61,6 +61,7 @@ python manage.py runserver
 - Admin panel: http://localhost:8000/admin/
 - Health check: http://localhost:8000/api/health/ (should say `"status": "ok"`)
 - Website content: http://localhost:8000/api/content/ (questions, tutors, groups, packages as JSON)
+- Accounts: http://localhost:8000/api/auth/me/ (who is logged in; sign-up, login and logout are under /api/auth/)
 
 ## Useful commands
 

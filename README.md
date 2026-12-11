@@ -109,17 +109,19 @@ Then open http://localhost:8000/admin/ and log in.
 
 ### Website + backend together
 
-By default the website uses its built-in demo data. To load questions, tutors, groups and
-packages from your local backend instead:
+The website talks to the server through its own address: everything under `/api/...` is
+passed on to Django (locally by Vite, online by Vercel, see `vercel.json`). So logins and
+content just work when both are running:
 
-1. Copy `frontend/.env.example` to `frontend/.env.local` (it already says
-   `VITE_API_URL=http://localhost:8000`).
-2. Start the backend (`python manage.py runserver`) and then the website (`npm run dev`).
-3. Open http://localhost:5173/dev: under **Content** it says `server` when it worked.
-   Change a tutor's text in the admin, reload the website, and you'll see it.
+1. Start the backend (`python manage.py runserver`) and then the website (`npm run dev`).
+2. Open http://localhost:5173/dev: under **Content** it says `server` when it worked.
+3. Sign up at http://localhost:5173/signup, log in at http://localhost:5173/login.
 
-If the backend is off or slow, the website quietly falls back to the demo data
-(the reason is in the browser console).
+If port 8000 is busy, run Django on another port (`python manage.py runserver 8001`) and copy
+`frontend/.env.example` to `frontend/.env.local` with `API_PROXY_TARGET=http://localhost:8001`.
+
+If the backend is off, the website falls back to the demo data (the reason is in the browser
+console), and sign-up/login say the server is unavailable.
 
 ## Project structure
 
@@ -147,7 +149,8 @@ docs/
 
 ## What's mocked
 
-- **Accounts:** sign-up only saves to the browser. No login, no server.
+- **Accounts:** real (phone + password, stored on the server). Forgotten passwords are reset by
+  the team in the admin for now.
 - **Payments:** the checkout never charges anything. The QR code is a demo pattern.
 - **Score prediction:** a simple formula over 15 questions, not calibrated on real ORT data.
 - **Parent reports:** a preview of what a Telegram/WhatsApp message would look like. Nothing is sent.

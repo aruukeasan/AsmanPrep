@@ -64,9 +64,17 @@ All frontend paths below (`src/...`) are inside `frontend/`.
   The owner chose Python for the backend: keep backend code in Python.
 - Frontend: React + TypeScript + Tailwind CSS + React Router + Recharts. ESLint + Prettier.
 - Mock data in `src/data` (typed). Catalog content (questions, tutors, groups, packages) is read
-  through `useContent()` (`src/content/`): from the backend's `/api/content/` when `VITE_API_URL`
-  is set, else the demo data. Demo-student pages (dashboard, parent report, tutor panel) still
-  read `src/data` directly until B4/B5.
+  through `useContent()` (`src/content/`): from the backend's `/api/content/`, else the demo data.
+  Demo-student pages (dashboard, parent report, tutor panel) still show demo results until B5.
+- The website calls the server only with relative `/api/...` addresses through `apiFetch()`
+  (`src/lib/api.ts`: CSRF header, JSON, error codes). Vite (`API_PROXY_TARGET`, default
+  localhost:8000) and Vercel (`vercel.json` rewrite → Render) pass `/api` on, so it's one site:
+  Django session cookies + CSRF, no CORS needed. `VITE_API_URL` is no longer used.
+- Accounts (B4): `useAuth()` (`src/auth/`): user, login, logout, registerStudent/Parent, linkChild.
+  Server errors are codes (`phone_taken`…) translated via `t.auth.errors`. Phone (normalized to
+  +996…) is the username. Students have `StudentProfile` (invite code); parents link through
+  `FamilyLink`. Any API showing a student's data must check `accounts.permissions.can_view_student`.
+  Forms are accepted only from `DJANGO_CSRF_TRUSTED_ORIGINS` (default: the real website).
 - App state in React context; persist demo progress in localStorage **wrapped in try/catch**.
 - i18n: Kyrgyz (default) and Russian. **All UI text lives in translation files.**
   Natural Russian; for Kyrgyz, mark uncertain strings with `// TODO: native check`.
@@ -155,6 +163,10 @@ Free Render sleeps after 15 min (website then falls back to demo data); switch t
 students test. No shell on free Render: run one-off commands locally with `$env:DATABASE_URL` set.
 Owner steps: `docs/DEPLOY_BACKEND.md`. B8 is live (2026-12-11).
 When checking live URLs with Windows curl here, add `--ssl-no-revoke` (revocation checks fail on this network).
+Background dev servers started here can outlive TaskStop: after stopping, check ports 5173/8001 and stop
+leftover node/python processes you started (never the owner's own, e.g. MarketPlace on 8000).
+Backend B4 done: accounts API under `/api/auth/` (me, login, logout, register/student, register/parent,
+link-child); login lockout after 10 wrong passwords per phone for 15 min (local-memory cache).
 
 This machine (Windows): Python runs as `py` (3.13); Node 26 LTS is in `C:\Program Files\nodejs`
 (in Git Bash add it to PATH). Port 8000 may be taken by the owner's other project (MarketPlace):

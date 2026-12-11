@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -184,6 +185,13 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
 CORS_URLS_REGEX = r"^/api/.*$"
 
 
+# The website sends logins through its own address (Vercel passes /api/... on to this server;
+# locally, Vite does). Django only accepts forms (POST) from these website addresses.
+CSRF_TRUSTED_ORIGINS = os.environ.get(
+    "DJANGO_CSRF_TRUSTED_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173" if DEBUG else "https://asman-prep.vercel.app",
+).split(",")
+
 # Security on the real server (only when DEBUG is off). Everything goes over HTTPS.
 if not DEBUG:
     # Render's proxy handles HTTPS and tells Django the visit was secure with this header.
@@ -194,7 +202,7 @@ if not DEBUG:
     # Browsers remember to use HTTPS only. Start at 1 hour; raise to a year once all is stable.
     SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    CSRF_TRUSTED_ORIGINS = [f"https://{host}" for host in ALLOWED_HOSTS if host]
+    CSRF_TRUSTED_ORIGINS += [f"https://{host}" for host in ALLOWED_HOSTS if host]
     # "Preload" needs our own domain name (not *.onrender.com): revisit when we buy one.
     SILENCED_SYSTEM_CHECKS = ["security.W021"]
 
@@ -205,6 +213,10 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": "WARNING"},
 }
+
+# Tests: a fast (insecure) password hasher, so the tests don't spend seconds on each password.
+if "test" in sys.argv:
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 
 # Our own user model (students, parents, tutors). Set before the first
 # migration: Django makes it very hard to change later.

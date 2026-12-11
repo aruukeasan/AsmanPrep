@@ -12,7 +12,8 @@ export default function Layout() {
   // Browser tab title per page, in the current language.
   useEffect(() => {
     const titles: Record<string, string> = {
-      signup: t.pages.signup,
+      signup: pathname.startsWith('/signup/parent') ? t.auth.parentTitle : t.pages.signup,
+      login: t.auth.loginTitle,
       diagnostic: t.pages.diagnostic,
       results: t.pages.results,
       packages: t.pages.packages,

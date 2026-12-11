@@ -29,14 +29,14 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 
 - [x] **B1. Backend setup:** website moved to `frontend/`; Django project in `backend/` with custom user model (roles), admin panel in Russian, `/api/health/`, tests, ruff
 - [x] **B2. Database tables + admin:** questions, tutors, groups, packages as Django models; manage them in the admin; `load_demo_data` fills them with the website's demo content
-- [x] **B3. API:** website loads questions, tutors and packages from the Python server (`/api/content/`; falls back to demo data when `VITE_API_URL` is not set or the server doesn't answer)
-- [ ] **B4. Login and roles:** real sign-up/login for students, parents, tutors
+- [x] **B3. API:** website loads questions, tutors and packages from the Python server (`/api/content/`; falls back to demo data when the server doesn't answer)
+- [x] **B4. Login and roles:** real sign-up/login for students, parents, tutors (phone + password; parents link to children with the student's invite code; tutor accounts made by the team in the admin; `/api/...` goes through the website's own address)
 - [ ] **B5. Saving results:** diagnostic results and dashboard history stored on the server
 - [ ] **B6. Telegram bot (aiogram):** weekly parent reports and lesson reminders
 - [ ] **B7. Payments:** manual confirmation in the admin first, then a local provider
 - [x] **B8. Server hosting:** PostgreSQL + backend deployed (Render or Railway), auto-deploy from GitHub
   - [x] Code ready: `render.yaml`, `backend/build.sh`, PostgreSQL via `DATABASE_URL`, WhiteNoise, HTTPS settings
-  - [x] Live: https://asmanprep-api.onrender.com (Render free + Neon); website reads it via `VITE_API_URL` (Production)
+  - [x] Live: https://asmanprep-api.onrender.com (Render free + Neon); website reaches it through `/api` on its own address (`vercel.json`, since B4)
 
 ### 3-week schedule (from 2026-12-10, ~2 h/day, 6 days/week)
 
