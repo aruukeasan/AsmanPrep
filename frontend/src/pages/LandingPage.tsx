@@ -10,7 +10,8 @@ import Card from '../components/ui/Card';
 import ProgressBar from '../components/ui/ProgressBar';
 import WaitlistForm from '../components/WaitlistForm';
 import { exam } from '../config';
-import { groupsById, nationalMockTests, packagesById, topics, tutors, tutorsById } from '../data';
+import { useContent } from '../content/context';
+import { groupsById, nationalMockTests, topics, tutorsById, type Package } from '../data';
 import { fmt, useI18n, useLocalize } from '../i18n/context';
 import { useDateFormat } from '../lib/date';
 
@@ -69,8 +70,13 @@ export default function LandingPage() {
   const { t } = useI18n();
   const date = useDateFormat();
   const L = t.landing;
+  const { tutors, packagesById } = useContent();
   const featuredTutors = tutors.filter((tu) => tu.subjects.includes('math'));
-  const previewPackages = [packagesById.pass, packagesById.group, packagesById['one-on-one']];
+  const previewPackages = [
+    packagesById.pass,
+    packagesById.group,
+    packagesById['one-on-one'],
+  ].filter((p): p is Package => p !== undefined);
 
   return (
     <>

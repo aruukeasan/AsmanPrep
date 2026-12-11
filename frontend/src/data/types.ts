@@ -73,6 +73,8 @@ export type Tutor = {
   avgGain: number;
   headline: Localized;
   bio: Localized;
+  /** 1:1 price per hour set in the admin (server only; else config.ts). */
+  hourlyRate?: number;
 };
 
 export type Group = {
@@ -89,6 +91,8 @@ export type Group = {
   targetRange: [number, number];
   regions?: boolean;
   startDate: string;
+  /** Monthly price set in the admin (server only; else config.ts by level). */
+  monthlyPrice?: number;
 };
 
 export type PackageId = 'free' | 'pass' | 'group' | 'group-regions' | 'one-on-one';

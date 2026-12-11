@@ -1,11 +1,5 @@
 import { exam } from '../config';
-import {
-  diagnosticQuestions,
-  sections,
-  type Question,
-  type SectionId,
-  type TopicId,
-} from '../data';
+import { sections, type Question, type SectionId, type TopicId } from '../data';
 
 /**
  * Rough score model for the prototype — NOT the official ORT scaling.
@@ -43,7 +37,7 @@ export function percentToScaled(fraction: number): number {
 
 export function scoreDiagnostic(
   answers: (number | null)[],
-  questions: Question[] = diagnosticQuestions,
+  questions: Question[],
 ): DiagnosticResult {
   const isCorrect = (i: number) => answers[i] === questions[i].correct;
 

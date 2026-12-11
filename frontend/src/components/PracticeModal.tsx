@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { exam } from '../config';
-import { questions, topics, type TeachingLang, type TopicId } from '../data';
+import { useContent } from '../content/context';
+import { topics, type TeachingLang, type TopicId } from '../data';
 import { fmt, useI18n, useLocalize } from '../i18n/context';
 import QuestionView from './QuestionView';
 import Button from './ui/Button';
@@ -19,6 +20,7 @@ export default function PracticeModal({
   const { t } = useI18n();
   const l = useLocalize();
   const D = t.dashboard;
+  const { questions } = useContent();
   const items = questions.filter((q) => q.topic === topic);
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);

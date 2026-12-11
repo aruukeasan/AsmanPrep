@@ -11,7 +11,8 @@ import Card from '../components/ui/Card';
 import Input from '../components/ui/Input';
 import Modal from '../components/ui/Modal';
 import { exam } from '../config';
-import { diagnosticQuestions, recommendGroup, sections, topics, type TeachingLang } from '../data';
+import { diagnosticQuestionsFor, useContent } from '../content/context';
+import { recommendGroup, sections, topics, type TeachingLang } from '../data';
 import { fmt, useI18n, useLocalize } from '../i18n/context';
 import { cn } from '../lib/cn';
 import { groupCheckoutPath, useGroupLabels } from '../lib/groups';
@@ -40,6 +41,7 @@ export default function ResultsPage() {
   const l = useLocalize();
   const R = t.results;
   const { state, update } = useApp();
+  const content = useContent();
   const groupLabels = useGroupLabels();
   const [parentOpen, setParentOpen] = useState(false);
   const [contact, setContact] = useState(state.profile?.parentContact ?? '');
@@ -47,15 +49,19 @@ export default function ResultsPage() {
   const [sent, setSent] = useState(false);
 
   const diagnostic = state.diagnostic;
+  const questions = useMemo(
+    () => (diagnostic?.finishedAt ? diagnosticQuestionsFor(diagnostic, content) : null),
+    [diagnostic, content],
+  );
   const result = useMemo(
-    () => (diagnostic?.finishedAt ? scoreDiagnostic(diagnostic.answers) : null),
-    [diagnostic],
+    () => (diagnostic && questions ? scoreDiagnostic(diagnostic.answers, questions) : null),
+    [diagnostic, questions],
   );
 
-  if (!diagnostic?.finishedAt || !result) return <EmptyState />;
+  if (!diagnostic?.finishedAt || !questions || !result) return <EmptyState />;
 
   const contentLang: TeachingLang = state.profile?.testLanguage ?? lang;
-  const group = recommendGroup(result.point);
+  const group = recommendGroup(content.groups, result.point);
   const above = result.low >= exam.universityThreshold;
   const firstName = state.profile?.name.split(' ')[0] ?? R.studentFallback;
   const reportId = Array.from(diagnostic.startedAt)
@@ -75,9 +81,10 @@ export default function ResultsPage() {
     result.weakTopics.length
       ? fmt(R.msgWeak, { topics: result.weakTopics.map((id) => l(topics[id].name)).join(', ') })
       : R.noWeak,
-    fmt(R.msgGroup, { group: `${groupLabels.name(group)}, ${groupLabels.schedule(group)}` }),
+    group &&
+      fmt(R.msgGroup, { group: `${groupLabels.name(group)}, ${groupLabels.schedule(group)}` }),
     fmt(R.msgLink, { id: reportId }),
-  ];
+  ].filter((line): line is string => Boolean(line));
 
   const send = () => {
     if (!isValidContact(contact)) {
@@ -175,22 +182,24 @@ export default function ResultsPage() {
         </Card>
 
         {/* Recommended group */}
-        <GroupCard
-          group={group}
-          highlight
-          eyebrow={R.groupTitle}
-          action={
-            <div className="flex flex-col gap-2">
-              <p className="text-xs text-slate-500">{R.groupReason}</p>
-              <Button to={groupCheckoutPath(group)} fullWidth>
-                {R.chooseGroup}
-              </Button>
-              <Button to="/packages" variant="ghost" fullWidth>
-                {R.allOptions}
-              </Button>
-            </div>
-          }
-        />
+        {group && (
+          <GroupCard
+            group={group}
+            highlight
+            eyebrow={R.groupTitle}
+            action={
+              <div className="flex flex-col gap-2">
+                <p className="text-xs text-slate-500">{R.groupReason}</p>
+                <Button to={groupCheckoutPath(group)} fullWidth>
+                  {R.chooseGroup}
+                </Button>
+                <Button to="/packages" variant="ghost" fullWidth>
+                  {R.allOptions}
+                </Button>
+              </div>
+            }
+          />
+        )}
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
@@ -262,7 +271,7 @@ export default function ResultsPage() {
           {R.explanationsTitle}
         </h2>
         <div className="mt-4 space-y-3">
-          {diagnosticQuestions.map((q, i) => {
+          {questions.map((q, i) => {
             const answer = diagnostic.answers[i];
             const ok = answer === q.correct;
             return (

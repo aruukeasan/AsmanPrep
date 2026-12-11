@@ -80,10 +80,11 @@ class Command(BaseCommand):
             )
 
         tutors = {}
-        for t in data["tutors"]:
+        for i, t in enumerate(data["tutors"]):
             tutors[t["id"]], _ = Tutor.objects.update_or_create(
                 code=t["id"],
                 defaults={
+                    "order": i,
                     "name": t["name"],
                     "initials": t["initials"],
                     "avatar_class": t["avatarClass"],

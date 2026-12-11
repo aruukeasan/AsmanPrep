@@ -7,14 +7,14 @@ import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import Modal from '../components/ui/Modal';
 import ProgressBar from '../components/ui/ProgressBar';
-import { diagnosticQuestions, sections, type TeachingLang } from '../data';
+import { diagnosticQuestionsFor, useContent } from '../content/context';
+import { sections, type Question, type TeachingLang } from '../data';
 import { fmt, useI18n, useLocalize } from '../i18n/context';
 import { cn } from '../lib/cn';
 import { useApp } from '../state/context';
 import type { DiagnosticState } from '../state/types';
 
 const DURATION_SEC = 25 * 60;
-const total = diagnosticQuestions.length;
 
 function formatTime(sec: number) {
   const m = Math.floor(sec / 60);
@@ -98,11 +98,15 @@ function Done({ onRetake }: { onRetake: () => void }) {
 /** The test itself: one question per screen. */
 function Runner({
   diagnostic,
+  questions,
   contentLang,
 }: {
   diagnostic: DiagnosticState;
+  /** The questions of this test, in the same order as diagnostic.answers. */
+  questions: Question[];
   contentLang: TeachingLang;
 }) {
+  const total = questions.length;
   const { t } = useI18n();
   const l = useLocalize();
   const D = t.diagnostic;
@@ -115,7 +119,7 @@ function Runner({
   const [now, setNow] = useState(() => Date.now());
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  const question = diagnosticQuestions[index];
+  const question = questions[index];
   const answers = diagnostic.answers;
   const answeredCount = answers.filter((a) => a !== null).length;
   const unanswered = total - answeredCount;
@@ -257,7 +261,7 @@ function Runner({
           </button>
         </div>
         <ol className="mt-3 grid grid-cols-8 gap-2 sm:grid-cols-15">
-          {diagnosticQuestions.map((q, i) => (
+          {questions.map((q, i) => (
             <li key={q.id}>
               <button
                 type="button"
@@ -302,17 +306,27 @@ function Runner({
 export default function DiagnosticPage() {
   const { lang } = useI18n();
   const { state, update } = useApp();
+  const content = useContent();
   const contentLang: TeachingLang = state.profile?.testLanguage ?? lang;
   const diagnostic = state.diagnostic;
+  // null if there is no test yet, or the saved one no longer matches the questions.
+  const questions = diagnostic ? diagnosticQuestionsFor(diagnostic, content) : null;
 
   const start = () => {
+    const ids = content.diagnosticQuestions.map((q) => q.id);
     update({
-      diagnostic: { answers: Array(total).fill(null), startedAt: new Date().toISOString() },
+      diagnostic: {
+        questionIds: ids,
+        answers: Array(ids.length).fill(null),
+        startedAt: new Date().toISOString(),
+      },
     });
     window.scrollTo({ top: 0 });
   };
 
-  if (diagnostic?.finishedAt) return <Done onRetake={start} />;
-  if (diagnostic) return <Runner diagnostic={diagnostic} contentLang={contentLang} />;
+  if (diagnostic && questions) {
+    if (diagnostic.finishedAt) return <Done onRetake={start} />;
+    return <Runner diagnostic={diagnostic} questions={questions} contentLang={contentLang} />;
+  }
   return <Intro onStart={start} contentLang={contentLang} />;
 }

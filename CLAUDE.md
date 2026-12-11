@@ -61,7 +61,10 @@ All frontend paths below (`src/...`) are inside `frontend/`.
   Settings for the server come from environment variables (`backend/.env.example`), never committed.
   The owner chose Python for the backend: keep backend code in Python.
 - Frontend: React + TypeScript + Tailwind CSS + React Router + Recharts. ESLint + Prettier.
-- Mock data in `src/data` (typed).
+- Mock data in `src/data` (typed). Catalog content (questions, tutors, groups, packages) is read
+  through `useContent()` (`src/content/`): from the backend's `/api/content/` when `VITE_API_URL`
+  is set, else the demo data. Demo-student pages (dashboard, parent report, tutor panel) still
+  read `src/data` directly until B4/B5.
 - App state in React context; persist demo progress in localStorage **wrapped in try/catch**.
 - i18n: Kyrgyz (default) and Russian. **All UI text lives in translation files.**
   Natural Russian; for Kyrgyz, mark uncertain strings with `// TODO: native check`.
@@ -69,7 +72,8 @@ All frontend paths below (`src/...`) are inside `frontend/`.
 - Mobile-first (design for 375px first), responsive to desktop.
 - Design: clean, modern, trustworthy for teens and parents, not childish.
   One accent color (mountain blue/teal), white space, rounded cards, Cyrillic-friendly font (Inter or Manrope).
-- Prices are formatted with spaces: "2 000 сом".
+- Prices are formatted with spaces: "2 000 сом". Prices set in the admin win over `config.ts`:
+  use `groupPrice(group)` and `tutorHourlyRate(tutor)`.
 
 ## Code conventions
 
@@ -141,4 +145,9 @@ README has deploy steps and screenshots (`docs/screenshots/`). Remove the `noind
 Backend: B1–B2 done (Django project, custom user model, admin, `/api/health/`; `catalog` app with
 Topic, Passage, Question + AnswerOption, Tutor, StudyGroup, Package + PackageFeature, and
 `python manage.py load_demo_data`, which loads `catalog/demo_data.json`, a copy of the website's mock data).
-On Windows this machine runs Python as `py` (3.13); Node is not installed here.
+Backend B3 done: `GET /api/content/` (`catalog/api.py` turns rows into the frontend's TS shapes;
+a round-trip test checks they match `demo_data.json`). CORS origins from `DJANGO_CORS_ALLOWED_ORIGINS`.
+
+This machine (Windows): Python runs as `py` (3.13); Node 26 LTS is in `C:\Program Files\nodejs`
+(in Git Bash add it to PATH). Port 8000 may be taken by the owner's other project (MarketPlace):
+check before starting runserver.

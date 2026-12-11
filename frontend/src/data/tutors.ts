@@ -1,3 +1,4 @@
+import { prices } from '../config';
 import type { Tutor } from './types';
 
 /**
@@ -143,3 +144,8 @@ export const tutors: Tutor[] = [
 ];
 
 export const tutorsById: Record<string, Tutor> = Object.fromEntries(tutors.map((t) => [t.id, t]));
+
+/** 1:1 price per hour: from the admin if set, else from config.ts. */
+export function tutorHourlyRate(t: Tutor): number {
+  return t.hourlyRate ?? prices.oneOnOne.byTutor[t.id] ?? prices.oneOnOne.standard;
+}

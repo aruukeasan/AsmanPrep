@@ -12,7 +12,9 @@ export type Profile = {
 };
 
 export type DiagnosticState = {
-  /** Selected option index per question (null = skipped). Same order as diagnosticQuestions. */
+  /** Which questions this test used (saved since B3; older saves don't have it). */
+  questionIds?: string[];
+  /** Selected option index per question (null = skipped). Same order as questionIds. */
   answers: (number | null)[];
   startedAt: string;
   finishedAt?: string;

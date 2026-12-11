@@ -10,11 +10,9 @@ import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import { prices } from '../config';
+import { useContent } from '../content/context';
 import {
   groupPrice,
-  groups,
-  packages,
-  tutors,
   type Package,
   type PackageId,
   type SubjectId,
@@ -71,6 +69,7 @@ export default function PackagesPage() {
   const P = t.packages;
   const l = useLocalize();
   const labels = useGroupLabels();
+  const { groups, packages, tutors } = useContent();
   const [params, setParams] = useSearchParams();
 
   const subject = (SUBJECTS.find((s) => s.id === params.get('subject'))?.id ?? 'math') as SubjectId;
