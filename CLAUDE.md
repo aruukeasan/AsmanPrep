@@ -17,6 +17,8 @@ national university and college entrance test.
 ## Links
 
 - Live website: https://asman-prep.vercel.app/ (Vercel, auto-deploys from `main`)
+- Live backend: https://asmanprep-api.onrender.com (Render free, auto-deploys from `main`;
+  admin at `/admin/`, content at `/api/content/`). Database: Neon PostgreSQL (Frankfurt).
 - Repo: https://github.com/aruukeasan/AsmanPrep
 - Sponsor pitch deck (Russian, 10 slides): https://claude.ai/artifact/WKqyCYWiH1zRvRLcGWZvsE
   Its ask figures (1.5 mln som pilot, 150 students, 12 tutors) are estimates, not facts.
@@ -151,7 +153,8 @@ B8 (hosting): Render free web service (`render.yaml`, Frankfurt, `backend/build.
 migrate, `load_demo_data --if-empty`) + Neon free PostgreSQL via `DATABASE_URL` (direct, not pooled).
 Free Render sleeps after 15 min (website then falls back to demo data); switch to $7 Starter before real
 students test. No shell on free Render: run one-off commands locally with `$env:DATABASE_URL` set.
-Owner steps: `docs/DEPLOY_BACKEND.md`.
+Owner steps: `docs/DEPLOY_BACKEND.md`. B8 is live (2026-12-11).
+When checking live URLs with Windows curl here, add `--ssl-no-revoke` (revocation checks fail on this network).
 
 This machine (Windows): Python runs as `py` (3.13); Node 26 LTS is in `C:\Program Files\nodejs`
 (in Git Bash add it to PATH). Port 8000 may be taken by the owner's other project (MarketPlace):

@@ -37,7 +37,7 @@ You need: the GitHub account with the AsmanPrep repo. No payment card.
    you'll see it install packages, create the tables (`migrate`) and load the demo content.
 6. When it says **Live**, copy the service address at the top, e.g.
    `https://asmanprep-api.onrender.com` (yours may have extra letters if the name was taken).
-7. Check it: open `https://<your address>/api/health/` → it should say `"status": "ok"`.
+7. Check it: open https://asmanprep-api.onrender.com/api/health/ → it should say `"status": "ok"`.
    Then `/api/content/` → a long list of questions and tutors.
 
 ## 3. Your admin account
@@ -55,14 +55,14 @@ python manage.py createsuperuser
 Answer the questions (username, email, a strong password). Then **close this terminal**
 (the trash-can icon), so your next commands use your local database again, not the real one.
 
-Log in at `https://<your address>/admin/`.
+Log in at https://asmanprep-api.onrender.com/admin/.
 
 ## 4. Website: tell Vercel where the server is
 
 1. [vercel.com](https://vercel.com) → the AsmanPrep project → **Settings** → **Environment Variables**.
 2. Add:
    - Key: `VITE_API_URL`
-   - Value: `https://<your Render address>` (no `/` at the end)
+   - Value: `https://asmanprep-api.onrender.com` (exactly this: no `<>`, no `/` at the end)
    - Environments: **Production** only, for now.
 3. **Deployments** → the newest one → **⋯** → **Redeploy**. (Vite reads this setting while
    building, so the site has to be built again.)
