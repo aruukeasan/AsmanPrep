@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { homeFor, useAuth } from '../auth/context';
+import { useErrorText } from '../auth/errors';
 import Container from '../components/layout/Container';
 import Icon from '../components/Icon';
 import Button from '../components/ui/Button';
@@ -7,40 +9,58 @@ import Card from '../components/ui/Card';
 import Checkbox from '../components/ui/Checkbox';
 import ChoiceGroup from '../components/ui/ChoiceGroup';
 import Input from '../components/ui/Input';
+import PasswordInput from '../components/ui/PasswordInput';
 import Select from '../components/ui/Select';
 import { regions, type RegionId, type TeachingLang } from '../data';
 import { fmt, useI18n, useLocalize } from '../i18n/context';
 import { isValidContact } from '../lib/validation';
-import { useApp } from '../state/context';
 
-type Field = 'name' | 'grade' | 'region' | 'testLanguage' | 'parentContact' | 'consent';
+type Field =
+  | 'name'
+  | 'phone'
+  | 'password'
+  | 'grade'
+  | 'region'
+  | 'testLanguage'
+  | 'parentContact'
+  | 'consent'
+  | 'form';
 
 export default function SignUpPage() {
   const { t, lang } = useI18n();
   const l = useLocalize();
   const S = t.signup;
+  const A = t.auth;
   const navigate = useNavigate();
-  const { state, update } = useApp();
-  const existing = state.profile;
-
-  const [editing, setEditing] = useState(!existing);
-  const [name, setName] = useState(existing?.name ?? '');
-  const [grade, setGrade] = useState<'10' | '11' | ''>(
-    existing ? (String(existing.grade) as '10' | '11') : '',
-  );
-  const [region, setRegion] = useState<RegionId | ''>(existing?.region ?? '');
-  const [testLanguage, setTestLanguage] = useState<TeachingLang | ''>(
-    existing?.testLanguage ?? lang,
-  );
-  const [parentContact, setParentContact] = useState(existing?.parentContact ?? '');
-  const [isAdult, setIsAdult] = useState(existing?.isAdult ?? false);
-  const [consent, setConsent] = useState(existing?.parentConsent ?? false);
+  const { user, registerStudent } = useAuth();
+  const errorText = useErrorText();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const [grade, setGrade] = useState<'10' | '11' | ''>('');
+  const [region, setRegion] = useState<RegionId | ''>('');
+  const [testLanguage, setTestLanguage] = useState<TeachingLang | ''>(lang);
+  const [parentContact, setParentContact] = useState('');
+  const [isAdult, setIsAdult] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [busy, setBusy] = useState(false);
 
-  const onSubmit = (e: FormEvent) => {
+  const focusFirstError = () =>
+    // Move focus to the first invalid field for keyboard and screen-reader users.
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>('[aria-invalid="true"], fieldset[aria-describedby] input')
+        ?.focus();
+    });
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    // Quick checks here; the server checks everything again (phone, password strength…).
     const next: Partial<Record<Field, string>> = {};
     if (name.trim().length < 2) next.name = t.validation.required;
+    if (!phone.trim()) next.phone = t.validation.required;
+    if (!password) next.password = t.validation.required;
     if (!grade) next.grade = t.validation.choose;
     if (!region) next.region = t.validation.choose;
     if (!testLanguage) next.testLanguage = t.validation.choose;
@@ -48,27 +68,29 @@ export default function SignUpPage() {
     if (!isAdult && !consent) next.consent = S.consentError;
     setErrors(next);
     if (Object.keys(next).length > 0) {
-      // Move focus to the first invalid field for keyboard and screen-reader users.
-      requestAnimationFrame(() => {
-        document
-          .querySelector<HTMLElement>('[aria-invalid="true"], fieldset[aria-describedby] input')
-          ?.focus();
-      });
+      focusFirstError();
       return;
     }
-    update({
-      profile: {
-        name: name.trim(),
-        grade: Number(grade) as 10 | 11,
-        region: region as RegionId,
-        testLanguage: testLanguage as TeachingLang,
-        parentContact: parentContact.trim(),
-        isAdult,
-        parentConsent: isAdult ? false : consent,
-        createdAt: new Date().toISOString(),
-      },
+    setBusy(true);
+    const result = await registerStudent({
+      name: name.trim(),
+      phone,
+      password,
+      grade: Number(grade) as 10 | 11,
+      region: region as RegionId,
+      testLanguage: testLanguage as TeachingLang,
+      parentContact: parentContact.trim(),
+      isAdult,
+      parentConsent: !isAdult && consent,
     });
-    navigate('/diagnostic');
+    setBusy(false);
+    if (result.ok) {
+      navigate('/diagnostic');
+      return;
+    }
+    const { parentConsent, ...rest } = errorText(result.errors);
+    setErrors({ ...rest, ...(parentConsent && { consent: parentConsent }) });
+    focusFirstError();
   };
 
   return (
@@ -77,16 +99,19 @@ export default function SignUpPage() {
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{S.title}</h1>
         <p className="mt-2 text-slate-600">{S.subtitle}</p>
 
-        {existing && !editing ? (
+        {user ? (
           <Card className="mt-6">
             <p className="font-semibold text-slate-900">
-              {fmt(S.already, { name: existing.name })}
+              {user.role === 'student'
+                ? fmt(S.already, { name: user.name })
+                : fmt(A.loggedIn, { name: user.name })}
             </p>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-              <Button to="/diagnostic">{S.continueTest}</Button>
-              <Button variant="secondary" onClick={() => setEditing(true)}>
-                {S.edit}
-              </Button>
+              {user.role === 'student' ? (
+                <Button to="/diagnostic">{S.continueTest}</Button>
+              ) : (
+                <Button to={homeFor(user)}>{t.nav.dashboard}</Button>
+              )}
             </div>
           </Card>
         ) : (
@@ -100,6 +125,29 @@ export default function SignUpPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 error={errors.name}
+              />
+              <Input
+                label={A.phone}
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="0700 123 456"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                hint={A.phoneHint}
+                error={errors.phone}
+              />
+              <PasswordInput
+                label={A.password}
+                name="password"
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                hint={A.passwordHint}
+                error={errors.password}
+                showLabel={A.showPassword}
+                hideLabel={A.hidePassword}
               />
               <ChoiceGroup
                 legend={S.grade}
@@ -157,7 +205,12 @@ export default function SignUpPage() {
                   />
                 )}
               </div>
-              <Button type="submit" size="lg" fullWidth>
+              {errors.form && (
+                <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-800">
+                  {errors.form}
+                </p>
+              )}
+              <Button type="submit" size="lg" fullWidth disabled={busy} aria-busy={busy}>
                 {S.submit}
                 <Icon name="arrowRight" />
               </Button>
@@ -166,6 +219,16 @@ export default function SignUpPage() {
                 {S.privacy}
               </p>
             </form>
+            <p className="mt-5 border-t border-slate-100 pt-4 text-sm text-slate-600">
+              {A.haveAccount}{' '}
+              <Link to="/login" className="text-brand-700 font-semibold hover:underline">
+                {A.login}
+              </Link>
+              {' · '}
+              <Link to="/signup/parent" className="text-brand-700 font-semibold hover:underline">
+                {A.signupParent}
+              </Link>
+            </p>
           </Card>
         )}
       </div>

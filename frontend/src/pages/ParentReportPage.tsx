@@ -8,6 +8,8 @@ import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import ChoiceGroup from '../components/ui/ChoiceGroup';
 import { exam } from '../config';
+import { useAuth } from '../auth/context';
+import ChildrenCard from '../components/ChildrenCard';
 import { demoStudent, groupPrice, groupsById, regionsById } from '../data';
 import { fmt, useI18n, useLocalize } from '../i18n/context';
 import { useDateFormat } from '../lib/date';
@@ -30,6 +32,7 @@ export default function ParentReportPage() {
     loadJSON<Channel>('parentChannel', 'telegram') === 'whatsapp' ? 'whatsapp' : 'telegram',
   );
   const [contactNote, setContactNote] = useState(false);
+  const { user } = useAuth();
 
   const s = demoStudent;
   const group = groupsById[s.groupId];
@@ -66,6 +69,13 @@ export default function ParentReportPage() {
     <Container className="py-8 sm:py-12">
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{P.title}</h1>
       <p className="mt-2 max-w-2xl text-slate-600">{P.subtitle}</p>
+
+      {user?.role === 'parent' && user.children && (
+        <div className="mt-6 space-y-2">
+          <ChildrenCard kids={user.children} />
+          <p className="text-xs text-slate-500">{t.auth.demoResults}</p>
+        </div>
+      )}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start">
         {/* Report preview */}

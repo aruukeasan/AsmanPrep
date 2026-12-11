@@ -8,7 +8,6 @@ import Modal from '../components/ui/Modal';
 import ProgressBar from '../components/ui/ProgressBar';
 import Select from '../components/ui/Select';
 import { brand, colors, prices } from '../config';
-import { API_URL } from '../content/api';
 import { useContent } from '../content/context';
 import { demoStudent } from '../data';
 import { formatPrice } from '../lib/format';
@@ -130,11 +129,11 @@ export default function DevPage() {
         <p className="text-sm text-slate-600">
           Source:{' '}
           <Badge tone={source === 'server' ? 'success' : 'neutral'}>
-            {source === 'server' ? `server (${API_URL})` : 'demo data (src/data)'}
+            {source === 'server' ? 'server (/api/content/)' : 'demo data (src/data)'}
           </Badge>
-          {source === 'demo' && API_URL && (
+          {source === 'demo' && (
             <span className="ml-2 text-amber-700">
-              Server at {API_URL} did not answer: see the browser console.
+              The server did not answer (asleep or not running): see the browser console.
             </span>
           )}
         </p>

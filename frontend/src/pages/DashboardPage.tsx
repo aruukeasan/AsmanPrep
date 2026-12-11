@@ -2,7 +2,9 @@ import { useState, type ReactNode } from 'react';
 import ScoreLineChart from '../components/charts/ScoreLineChart';
 import Container from '../components/layout/Container';
 import Icon, { type IconName } from '../components/Icon';
+import InviteCodeCard from '../components/InviteCodeCard';
 import PracticeModal from '../components/PracticeModal';
+import { useAuth } from '../auth/context';
 import { useContent } from '../content/context';
 import Badge from '../components/ui/Badge';
 import Button from '../components/ui/Button';
@@ -65,6 +67,7 @@ export default function DashboardPage() {
   const date = useDateFormat();
   const groupLabels = useGroupLabels();
   const { state } = useApp();
+  const { user } = useAuth();
   // The dashboard shows the demo student; practice questions come from the server.
   const { questions } = useContent();
   const [practiceTopic, setPracticeTopic] = useState<TopicId | null>(null);
@@ -117,6 +120,12 @@ export default function DashboardPage() {
         <Icon name="info" className="size-3.5" />
         {D.demoNote}
       </p>
+
+      {user?.student && (
+        <div className="mt-6">
+          <InviteCodeCard code={user.student.inviteCode} />
+        </div>
+      )}
 
       {/* KPIs */}
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">

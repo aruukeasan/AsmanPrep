@@ -37,7 +37,7 @@ You need: the GitHub account with the AsmanPrep repo. No payment card.
    you'll see it install packages, create the tables (`migrate`) and load the demo content.
 6. When it says **Live**, copy the service address at the top, e.g.
    `https://asmanprep-api.onrender.com` (yours may have extra letters if the name was taken).
-7. Check it: open `https://<your address>/api/health/` → it should say `"status": "ok"`.
+7. Check it: open https://asmanprep-api.onrender.com/api/health/ → it should say `"status": "ok"`.
    Then `/api/content/` → a long list of questions and tutors.
 
 ## 3. Your admin account
@@ -55,19 +55,18 @@ python manage.py createsuperuser
 Answer the questions (username, email, a strong password). Then **close this terminal**
 (the trash-can icon), so your next commands use your local database again, not the real one.
 
-Log in at `https://<your address>/admin/`.
+Log in at https://asmanprep-api.onrender.com/admin/.
 
-## 4. Website: tell Vercel where the server is
+## 4. Website: nothing to set up
 
-1. [vercel.com](https://vercel.com) → the AsmanPrep project → **Settings** → **Environment Variables**.
-2. Add:
-   - Key: `VITE_API_URL`
-   - Value: `https://<your Render address>` (no `/` at the end)
-   - Environments: **Production** only, for now.
-3. **Deployments** → the newest one → **⋯** → **Redeploy**. (Vite reads this setting while
-   building, so the site has to be built again.)
-4. Open https://asman-prep.vercel.app/dev. Under **Content** it should say `server`.
-   If it says demo data: the server was probably asleep. Wait a minute and reload.
+The website reaches the server through its own address: `vercel.json` passes everything under
+`https://asman-prep.vercel.app/api/...` on to `https://asmanprep-api.onrender.com/api/...`.
+To the browser it's one website, so logins (cookies) work everywhere, including Safari.
+
+Open https://asman-prep.vercel.app/dev. Under **Content** it should say `server`.
+If it says demo data: the server was probably asleep. Wait a minute and reload.
+
+(If you set `VITE_API_URL` in Vercel earlier, you can delete it: since B4 it isn't used.)
 
 ## 5. Try it
 
@@ -79,8 +78,8 @@ You changed the real website without touching code.
 - **Deploys:** every push to `main` rebuilds the server. The demo content is only loaded into an
   **empty** database, so your admin edits are never overwritten.
 - **Logs:** Render → asmanprep-api → **Logs** shows errors.
-- **Vercel preview links** use demo data (VITE_API_URL is set for Production only). To let them
-  use the server too: add `VITE_API_URL` for Preview in Vercel, and in Render add the variable
-  `DJANGO_CORS_ALLOWED_ORIGIN_REGEXES` = `^https://asman-prep-[a-z0-9-]+\.vercel\.app$`.
+- **Vercel preview links** show the live server's content too (same `/api` pass-on), but
+  logging in works only on https://asman-prep.vercel.app: the server accepts login forms only
+  from the addresses in `DJANGO_CSRF_TRUSTED_ORIGINS` (default: the real website).
 - **Backups:** Neon can restore the database to an earlier moment (Neon → Branches → Restore);
   the free plan only keeps a short history, so make your own copy before big changes.

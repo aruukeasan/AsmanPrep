@@ -5,6 +5,8 @@ import LandingPage from './pages/LandingPage';
 
 // Every page except the landing loads on demand (smaller first download on slow mobile internet).
 const SignUpPage = lazy(() => import('./pages/SignUpPage'));
+const ParentSignUpPage = lazy(() => import('./pages/ParentSignUpPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
 const DiagnosticPage = lazy(() => import('./pages/DiagnosticPage'));
 const ResultsPage = lazy(() => import('./pages/ResultsPage'));
 const PackagesPage = lazy(() => import('./pages/PackagesPage'));
@@ -22,6 +24,8 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<LandingPage />} />
         <Route path="/signup" element={<SignUpPage />} />
+        <Route path="/signup/parent" element={<ParentSignUpPage />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/diagnostic" element={<DiagnosticPage />} />
         <Route path="/results" element={<ResultsPage />} />
         <Route path="/packages" element={<PackagesPage />} />
