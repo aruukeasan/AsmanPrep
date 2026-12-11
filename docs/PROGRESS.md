@@ -35,6 +35,8 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [ ] **B6. Telegram bot (aiogram):** weekly parent reports and lesson reminders
 - [ ] **B7. Payments:** manual confirmation in the admin first, then a local provider
 - [ ] **B8. Server hosting:** PostgreSQL + backend deployed (Render or Railway), auto-deploy from GitHub
+  - [x] Code ready: `render.yaml`, `backend/build.sh`, PostgreSQL via `DATABASE_URL`, WhiteNoise, HTTPS settings
+  - [ ] Owner: create Neon + Render, admin account, `VITE_API_URL` on Vercel (see `docs/DEPLOY_BACKEND.md`)
 
 ### 3-week schedule (from 2026-12-10, ~2 h/day, 6 days/week)
 

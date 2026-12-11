@@ -1,0 +1,24 @@
+# Render "Blueprint": how to build and run the AsmanPrep backend on render.com.
+# Render reads this file when you create the service with New → Blueprint.
+services:
+  - type: web
+    name: asmanprep-api
+    runtime: python
+    plan: free # sleeps after 15 min without visitors; switch to "starter" ($7/month) to stop that
+    region: frankfurt # closest Render region to Kyrgyzstan
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn asmanprep.wsgi --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health/
+    autoDeploy: true # every push to main deploys
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true # Render makes a long random secret for you
+      - key: DATABASE_URL
+        sync: false # you paste the Neon address in the Render dashboard (never in git)
+      - key: DJANGO_CORS_ALLOWED_ORIGINS
+        value: https://asman-prep.vercel.app

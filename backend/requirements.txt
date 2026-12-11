@@ -1,2 +1,7 @@
 Django==6.1.4
 django-cors-headers==4.9.0
+# For the real server (Render):
+gunicorn==27.0.1          # the web server program that runs Django
+psycopg[binary]==3.3.10   # lets Django talk to PostgreSQL
+dj-database-url==3.1.2    # reads the database address from DATABASE_URL
+whitenoise==6.12.0        # serves the admin's CSS/JS files

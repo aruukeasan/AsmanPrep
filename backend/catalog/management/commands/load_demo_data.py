@@ -2,6 +2,8 @@
 
 The data in `catalog/demo_data.json` is the same as the mock data in `frontend/src/data`.
 Safe to run again: objects are matched by their code and updated, nothing is duplicated.
+With --if-empty it does nothing when there are already questions (used on every deploy, so the
+demo content fills a new database once and never overwrites what was edited in the admin).
 """
 
 import json
@@ -38,8 +40,18 @@ def pair(value, name):
 class Command(BaseCommand):
     help = "Загрузить демо-данные сайта (вопросы, тьюторы, группы, пакеты) в базу."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--if-empty",
+            action="store_true",
+            help="Загрузить, только если в базе ещё нет вопросов.",
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
+        if options["if_empty"] and Question.objects.exists():
+            self.stdout.write("В базе уже есть вопросы: демо-данные не загружаю.")
+            return
         data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
 
         topics = {}

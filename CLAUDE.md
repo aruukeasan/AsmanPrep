@@ -147,6 +147,11 @@ Topic, Passage, Question + AnswerOption, Tutor, StudyGroup, Package + PackageFea
 `python manage.py load_demo_data`, which loads `catalog/demo_data.json`, a copy of the website's mock data).
 Backend B3 done: `GET /api/content/` (`catalog/api.py` turns rows into the frontend's TS shapes;
 a round-trip test checks they match `demo_data.json`). CORS origins from `DJANGO_CORS_ALLOWED_ORIGINS`.
+B8 (hosting): Render free web service (`render.yaml`, Frankfurt, `backend/build.sh`: collectstatic,
+migrate, `load_demo_data --if-empty`) + Neon free PostgreSQL via `DATABASE_URL` (direct, not pooled).
+Free Render sleeps after 15 min (website then falls back to demo data); switch to $7 Starter before real
+students test. No shell on free Render: run one-off commands locally with `$env:DATABASE_URL` set.
+Owner steps: `docs/DEPLOY_BACKEND.md`.
 
 This machine (Windows): Python runs as `py` (3.13); Node 26 LTS is in `C:\Program Files\nodejs`
 (in Git Bash add it to PATH). Port 8000 may be taken by the owner's other project (MarketPlace):
