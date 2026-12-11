@@ -159,7 +159,8 @@ docs/
 
 The repo is ready for Vercel: `vercel.json` builds the website from the `frontend/` folder and
 sends every route to `index.html`, so deep links like `/results` work after a page reload.
-The backend is not on Vercel; it will get its own hosting.
+The backend is not on Vercel: it runs on Render with a Neon PostgreSQL database.
+See [docs/DEPLOY_BACKEND.md](docs/DEPLOY_BACKEND.md).
 
 1. Go to [vercel.com](https://vercel.com) and **sign up / log in with GitHub**.
 2. Click **Add New… → Project**.

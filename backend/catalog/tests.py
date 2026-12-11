@@ -161,6 +161,16 @@ class LoadDemoDataTests(TestCase):
         for question in Question.objects.filter(kind=Question.Kind.CHOICE):
             self.assertEqual(question.options.count(), 5, question.code)
 
+    def test_if_empty_never_overwrites_admin_edits(self):
+        self.load()
+        Tutor.objects.filter(code="aibek").update(name="Изменено в админке")
+        call_command("load_demo_data", "--if-empty", stdout=StringIO())
+        self.assertEqual(Tutor.objects.get(code="aibek").name, "Изменено в админке")
+
+    def test_if_empty_fills_a_new_database(self):
+        call_command("load_demo_data", "--if-empty", stdout=StringIO())
+        self.assertEqual(Question.objects.count(), 17)
+
     def test_prices_match_the_website(self):
         self.load()
         self.assertEqual(StudyGroup.objects.get(code="math-regions").monthly_price, 1500)
