@@ -62,6 +62,7 @@ python manage.py runserver
 - Health check: http://localhost:8000/api/health/ (should say `"status": "ok"`)
 - Website content: http://localhost:8000/api/content/ (questions, tutors, groups, packages as JSON)
 - Accounts: http://localhost:8000/api/auth/me/ (who is logged in; sign-up, login and logout are under /api/auth/)
+- Results: `POST /api/results/` saves a finished test; http://localhost:8000/api/progress/ shows yours (log in first)
 
 ## Useful commands
 
@@ -84,6 +85,7 @@ python manage.py runserver
 | `accounts/`  | Users: students, parents, tutors (`models.py`), their admin page |
 | `core/`      | Small shared pieces, like the `/api/health/` check               |
 | `catalog/`   | Questions, topics, tutors, study groups, packages; demo data      |
+| `progress/`  | Saved test results; `scoring.py` counts the score on the server  |
 
 Each Django "app" folder has the same files:
 `models.py` (database tables), `views.py` (what the server answers),

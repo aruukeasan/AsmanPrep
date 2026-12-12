@@ -31,7 +31,9 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [x] **B2. Database tables + admin:** questions, tutors, groups, packages as Django models; manage them in the admin; `load_demo_data` fills them with the website's demo content
 - [x] **B3. API:** website loads questions, tutors and packages from the Python server (`/api/content/`; falls back to demo data when the server doesn't answer)
 - [x] **B4. Login and roles:** real sign-up/login for students, parents, tutors (phone + password; parents link to children with the student's invite code; tutor accounts made by the team in the admin; `/api/...` goes through the website's own address)
-- [ ] **B5. Saving results:** diagnostic results and dashboard history stored on the server
+- [x] **B5. Saving results:** diagnostic results and dashboard history stored on the server
+  (`progress` app; the server counts the score; logged-in students and parents see real data on
+  `/dashboard` and `/parent`; a test taken before signing up is saved after sign-up)
 - [ ] **B6. Telegram bot (aiogram):** weekly parent reports and lesson reminders
 - [ ] **B7. Payments:** manual confirmation in the admin first, then a local provider
 - [x] **B8. Server hosting:** PostgreSQL + backend deployed (Render or Railway), auto-deploy from GitHub
