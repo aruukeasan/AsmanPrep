@@ -65,7 +65,8 @@ All frontend paths below (`src/...`) are inside `frontend/`.
 - Frontend: React + TypeScript + Tailwind CSS + React Router + Recharts. ESLint + Prettier.
 - Mock data in `src/data` (typed). Catalog content (questions, tutors, groups, packages) is read
   through `useContent()` (`src/content/`): from the backend's `/api/content/`, else the demo data.
-  Demo-student pages (dashboard, parent report, tutor panel) still show demo results until B5.
+  Dashboard and parent page show real saved results to logged-in students/parents (B5) and the
+  demo student to everyone else. Tutor panel, lessons, homework and attendance are still demo.
 - The website calls the server only with relative `/api/...` addresses through `apiFetch()`
   (`src/lib/api.ts`: CSRF header, JSON, error codes). Vite (`API_PROXY_TARGET`, default
   localhost:8000) and Vercel (`vercel.json` rewrite → Render) pass `/api` on, so it's one site:
@@ -75,6 +76,11 @@ All frontend paths below (`src/...`) are inside `frontend/`.
   +996…) is the username. Students have `StudentProfile` (invite code); parents link through
   `FamilyLink`. Any API showing a student's data must check `accounts.permissions.can_view_student`.
   Forms are accepted only from `DJANGO_CSRF_TRUSTED_ORIGINS` (default: the real website).
+- Results (B5): `progress` app. `POST /api/results/` (students; the SERVER scores it with
+  `progress/scoring.py`, a copy of `src/lib/scoring.ts`: change both together, a test pins one
+  example). `GET /api/progress/[<id>/]`. Website: `useMyProgress()` (`src/progress/`) uploads a
+  finished local diagnostic once a student is logged in, then loads their results;
+  `useStudentProgress(id)` for parents. `StudentProfile.target_score` (default 150).
 - App state in React context; persist demo progress in localStorage **wrapped in try/catch**.
 - i18n: Kyrgyz (default) and Russian. **All UI text lives in translation files.**
   Natural Russian; for Kyrgyz, mark uncertain strings with `// TODO: native check`.
@@ -167,6 +173,8 @@ Background dev servers started here can outlive TaskStop: after stopping, check 
 leftover node/python processes you started (never the owner's own, e.g. MarketPlace on 8000).
 Backend B4 done: accounts API under `/api/auth/` (me, login, logout, register/student, register/parent,
 link-child); login lockout after 10 wrong passwords per phone for 15 min (local-memory cache).
+Backend B5 done: `progress` app (TestResult, server-side scoring, `/api/results/`, `/api/progress/`).
+From B5 on the owner makes the commits and pushes: edit + run checks, then suggest commits.
 
 This machine (Windows): Python runs as `py` (3.13); Node 26 LTS is in `C:\Program Files\nodejs`
 (in Git Bash add it to PATH). Port 8000 may be taken by the owner's other project (MarketPlace):

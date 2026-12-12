@@ -115,6 +115,7 @@ def me_json(user: User) -> dict:
             "isAdult": p.is_adult,
             "parentConsent": p.parent_consent,
             "inviteCode": p.invite_code,
+            "targetScore": p.target_score,
         }
     if user.role == User.Role.PARENT:
         links = user.children_links.select_related("student__student_profile")

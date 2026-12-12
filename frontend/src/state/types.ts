@@ -19,6 +19,10 @@ export type DiagnosticState = {
   startedAt: string;
   finishedAt?: string;
   durationSec?: number;
+  /** Id on the server once saved there (logged-in students, since B5). */
+  savedId?: number;
+  /** The server refused it for good (e.g. a question was deleted): don't try again. */
+  saveRefused?: boolean;
 };
 
 export type Purchase = {

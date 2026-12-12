@@ -3,8 +3,8 @@
 **AsmanPrep** (Kyrgyz _асман_, "sky") is a clickable prototype of an exam-prep platform for the
 **ORT**, Kyrgyzstan's national university entrance test.
 
-> ⚠️ Prototype. The live site uses built-in demo data; a Python backend is being built
-> (questions, tutors, groups and packages already come from it locally). No real accounts or payments yet.
+> ⚠️ Prototype, growing into a real product. A Python backend runs the content, accounts and saved
+> test results; lessons, homework and payments are still demo. No real payments yet.
 > All test questions are original. None are copied from real ORT tests.
 
 ## The idea
@@ -29,8 +29,8 @@ A free question bank already exists, so AsmanPrep is built around what students 
 | `/packages`       | Group, regional group, 1:1, platform pass and free tier, with subject/language filters             |
 | `/tutors/aibek`   | Tutor profile: bio, ORT score, video placeholder, "Book a free trial lesson"                       |
 | `/checkout/group` | Fake checkout: QR, Elsom, MBank, O!Dengi, bank card, then a "demo payment" success screen          |
-| `/dashboard`      | Student dashboard: score chart, target progress, lessons, homework, streak, practice               |
-| `/parent`         | Parent view and weekly Telegram-style report                                                       |
+| `/dashboard`      | Student dashboard: score chart, target progress, practice (logged-in students see their own saved results) |
+| `/parent`         | Parent view and weekly report preview (logged-in parents see their child's saved results)          |
 | `/tutor-panel`    | Tutor panel: group roster, attendance, homework assignment                                         |
 | `/dev`            | All UI components on one page                                                                      |
 
@@ -141,6 +141,7 @@ backend/               the server (Python + Django)
   manage.py            Django's control tool
   asmanprep/           project settings and URL list
   accounts/            users: students, parents, tutors (custom User model)
+  progress/            saved test results; the server counts the score
   core/                small shared things, e.g. /api/health/
 docs/
   PROGRESS.md          roadmap checklist
@@ -155,7 +156,8 @@ docs/
 - **Score prediction:** a simple formula over 15 questions, not calibrated on real ORT data.
 - **Parent reports:** a preview of what a Telegram/WhatsApp message would look like. Nothing is sent.
 - **Tutors, students, groups:** invented people with initials avatars (no real photos).
-  The dashboard, parent report and tutor panel show a fixed demo student until real logins exist.
+  Visitors who aren't logged in see a fixed demo student on the dashboard and parent page.
+  Lessons, homework, attendance and the tutor panel are still demo (they need real groups first).
 - **Dates:** the demo "today" is fixed to 7 December 2026.
 
 ## Deploy to Vercel

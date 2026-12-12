@@ -7,6 +7,7 @@ import App from './App';
 import { AuthProvider } from './auth/AuthProvider';
 import { ContentProvider } from './content/ContentProvider';
 import { I18nProvider } from './i18n/I18nProvider';
+import { ProgressProvider } from './progress/ProgressProvider';
 import { AppProvider } from './state/AppProvider';
 
 createRoot(document.getElementById('root')!).render(
@@ -15,9 +16,11 @@ createRoot(document.getElementById('root')!).render(
       <ContentProvider>
         <AppProvider>
           <AuthProvider>
-            <BrowserRouter>
-              <App />
-            </BrowserRouter>
+            <ProgressProvider>
+              <BrowserRouter>
+                <App />
+              </BrowserRouter>
+            </ProgressProvider>
           </AuthProvider>
         </AppProvider>
       </ContentProvider>

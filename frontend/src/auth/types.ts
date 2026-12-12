@@ -16,6 +16,7 @@ export type Me = {
     isAdult: boolean;
     parentConsent: boolean;
     inviteCode: string;
+    targetScore: number;
   };
   children?: { id: number; name: string; grade: 10 | 11 | null }[];
   tutorId?: string;

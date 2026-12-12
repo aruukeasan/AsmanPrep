@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useAuth } from '../auth/context';
 import SectionBarChart from '../components/charts/SectionBarChart';
 import GroupCard from '../components/GroupCard';
 import Container from '../components/layout/Container';
@@ -18,6 +19,7 @@ import { cn } from '../lib/cn';
 import { groupCheckoutPath, useGroupLabels } from '../lib/groups';
 import { scoreDiagnostic } from '../lib/scoring';
 import { isValidContact } from '../lib/validation';
+import { toDiagnostic, useMyProgress } from '../progress/context';
 import { useApp } from '../state/context';
 
 function EmptyState() {
@@ -36,6 +38,69 @@ function EmptyState() {
   );
 }
 
+function Loading() {
+  const { t } = useI18n();
+  return (
+    <Container className="py-16 text-center text-slate-500">
+      <p role="status">{t.progress.loading}</p>
+    </Container>
+  );
+}
+
+/** Is this result kept on the server? Visitors are invited to sign up to keep it. */
+function SaveStatus({ saved, refused }: { saved: boolean; refused: boolean }) {
+  const { t } = useI18n();
+  const { user, ready } = useAuth();
+  const P = t.progress;
+  const { saveFailed, reload } = useMyProgress();
+  if (!ready) return null;
+  if (!user) {
+    return (
+      <div className="bg-brand-50 ring-brand-200 mt-4 flex flex-col gap-3 rounded-2xl p-4 ring-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-bold text-slate-900">{P.keepTitle}</p>
+          <p className="text-sm text-slate-700">{P.keepText}</p>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <Button to="/signup" size="sm">
+            {P.keepSignup}
+          </Button>
+          <Button to="/login" size="sm" variant="secondary">
+            {P.keepLogin}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+  if (user.role !== 'student' || refused) return null;
+  if (saved) {
+    return (
+      <p
+        role="status"
+        className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-emerald-700"
+      >
+        <Icon name="check" className="size-4" />
+        {P.saved}
+      </p>
+    );
+  }
+  if (saveFailed) {
+    return (
+      <p role="status" className="mt-3 flex flex-wrap items-center gap-2 text-sm text-amber-800">
+        {P.saveFailed}
+        <button type="button" onClick={reload} className="font-semibold underline">
+          {P.retry}
+        </button>
+      </p>
+    );
+  }
+  return (
+    <p role="status" className="mt-3 text-sm text-slate-500">
+      {P.saving}
+    </p>
+  );
+}
+
 export default function ResultsPage() {
   const { t, lang } = useI18n();
   const l = useLocalize();
@@ -48,7 +113,14 @@ export default function ResultsPage() {
   const [contactError, setContactError] = useState<string>();
   const [sent, setSent] = useState(false);
 
-  const diagnostic = state.diagnostic;
+  const mine = useMyProgress();
+  // This device's finished test; else (logged in on another phone) the latest one on the server.
+  const serverLatest = mine.progress?.results.filter((r) => r.kind === 'diagnostic').at(-1);
+  const diagnostic = state.diagnostic?.finishedAt
+    ? state.diagnostic
+    : serverLatest
+      ? toDiagnostic(serverLatest)
+      : null;
   const questions = useMemo(
     () => (diagnostic?.finishedAt ? diagnosticQuestionsFor(diagnostic, content) : null),
     [diagnostic, content],
@@ -58,7 +130,9 @@ export default function ResultsPage() {
     [diagnostic, questions],
   );
 
-  if (!diagnostic?.finishedAt || !questions || !result) return <EmptyState />;
+  if (!diagnostic?.finishedAt || !questions || !result) {
+    return mine.loading ? <Loading /> : <EmptyState />;
+  }
 
   const contentLang: TeachingLang = state.profile?.testLanguage ?? lang;
   const group = recommendGroup(content.groups, result.point);
@@ -110,6 +184,8 @@ export default function ResultsPage() {
           {R.sendParent}
         </Button>
       </div>
+
+      <SaveStatus saved={Boolean(diagnostic.savedId)} refused={Boolean(diagnostic.saveRefused)} />
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
         {/* Predicted score */}

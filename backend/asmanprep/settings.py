@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "accounts",
     "core",
     "catalog",
+    "progress",
 ]
 
 MIDDLEWARE = [
