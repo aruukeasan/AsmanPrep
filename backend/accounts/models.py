@@ -2,6 +2,7 @@ import secrets
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser, UserManager
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
@@ -78,6 +79,12 @@ class StudentProfile(models.Model):
     test_language = models.CharField("язык теста", max_length=2, choices=TestLanguage.choices)
     parent_contact = models.CharField(
         "контакт родителя", max_length=64, help_text="Телефон или Telegram для отчётов."
+    )
+    target_score = models.PositiveSmallIntegerField(
+        "цель (балл)",
+        default=150,
+        validators=[MinValueValidator(40), MaxValueValidator(245)],
+        help_text="Балл основного теста, к которому стремится ученик (из 245).",
     )
     is_adult = models.BooleanField("уже есть 18 лет", default=False)
     parent_consent = models.BooleanField("согласие родителя", default=False)

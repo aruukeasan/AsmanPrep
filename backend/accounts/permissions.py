@@ -6,7 +6,8 @@ from .models import FamilyLink, User
 def can_view_student(viewer, student) -> bool:
     """A student sees themself; a parent sees linked children; the AsmanPrep team sees all.
 
-    Tutors will see the students of their own groups once students join groups (B5).
+    Tutors will see the students of their own groups once students join groups
+    ("tutor panel on real data", week 3 of the plan).
     """
     if not viewer.is_authenticated or student.role != User.Role.STUDENT:
         return False
