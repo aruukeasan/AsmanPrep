@@ -19,6 +19,7 @@ import {
   ORT_DATE,
   sections,
   topics,
+  type SectionScores,
   type TeachingLang,
   type TopicId,
 } from '../data';
@@ -26,7 +27,9 @@ import { fmt, useI18n, useLocalize } from '../i18n/context';
 import { cn } from '../lib/cn';
 import { parseDate, useDateFormat } from '../lib/date';
 import { useGroupLabels } from '../lib/groups';
+import { useResultLabel, useMyProgress } from '../progress/context';
 import { useApp } from '../state/context';
+import type { Me } from '../auth/types';
 
 function Kpi({
   icon,
@@ -60,16 +63,14 @@ function Kpi({
   );
 }
 
-export default function DashboardPage() {
+/** Demo dashboard (sample student), for visitors who aren't logged in as a student. */
+function DemoDashboard() {
   const { t, lang } = useI18n();
   const l = useLocalize();
   const D = t.dashboard;
   const date = useDateFormat();
   const groupLabels = useGroupLabels();
   const { state } = useApp();
-  const { user } = useAuth();
-  // The dashboard shows the demo student; practice questions come from the server.
-  const { questions } = useContent();
   const [practiceTopic, setPracticeTopic] = useState<TopicId | null>(null);
   const [joinOpen, setJoinOpen] = useState(false);
 
@@ -96,7 +97,6 @@ export default function DashboardPage() {
     date: date.short(r.date),
     score: r.score,
   }));
-  const topicQuestionCount = (id: TopicId) => questions.filter((q) => q.topic === id).length;
 
   return (
     <Container className="py-8 sm:py-10">
@@ -120,12 +120,6 @@ export default function DashboardPage() {
         <Icon name="info" className="size-3.5" />
         {D.demoNote}
       </p>
-
-      {user?.student && (
-        <div className="mt-6">
-          <InviteCodeCard code={user.student.inviteCode} />
-        </div>
-      )}
 
       {/* KPIs */}
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -184,8 +178,8 @@ export default function DashboardPage() {
                 </tr>
               </thead>
               <tbody>
-                {chartData.map((d) => (
-                  <tr key={d.date}>
+                {chartData.map((d, i) => (
+                  <tr key={i}>
                     <td>{d.date}</td>
                     <td>{d.label}</td>
                     <td>{d.score}</td>
@@ -251,28 +245,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
-        {/* Weak topics */}
-        <Card>
-          <h2 className="text-lg font-bold text-slate-900">{D.weakTitle}</h2>
-          <ul className="mt-4 space-y-2">
-            {s.weakTopics.map((id) => (
-              <li
-                key={id}
-                className="flex items-center justify-between gap-3 rounded-xl bg-amber-50 p-3"
-              >
-                <span className="min-w-0">
-                  <span className="block font-semibold text-slate-900">{l(topics[id].name)}</span>
-                  <span className="block text-xs text-slate-600">
-                    {l(sections.find((x) => x.id === topics[id].section)!.name)}
-                  </span>
-                </span>
-                <Button size="sm" variant="secondary" onClick={() => setPracticeTopic(id)}>
-                  {D.practice}
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </Card>
+        <WeakTopicsCard weakTopics={s.weakTopics} onPick={setPracticeTopic} />
 
         {/* Homework */}
         <Card>
@@ -318,54 +291,11 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      {/* Practice by section and topic */}
-      <section aria-labelledby="practice" className="mt-10">
-        <h2 id="practice" className="text-2xl font-extrabold text-slate-900">
-          {D.practiceTitle}
-        </h2>
-        <p className="mt-1 text-slate-600">{D.practiceText}</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {sections.map((sec) => {
-            const pct = latest.sections[sec.id];
-            const secTopics = Object.values(topics).filter((tp) => tp.section === sec.id);
-            return (
-              <Card key={sec.id} className="flex flex-col">
-                <h3 className="font-bold text-slate-900">{l(sec.name)}</h3>
-                <ProgressBar
-                  value={pct}
-                  size="sm"
-                  className="mt-3"
-                  label={`${pct}% ${D.lastResult}`}
-                />
-                <ul className="mt-4 space-y-1">
-                  {secTopics.map((tp) => (
-                    <li key={tp.id}>
-                      <button
-                        type="button"
-                        onClick={() => setPracticeTopic(tp.id)}
-                        className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm text-slate-700 hover:bg-slate-50"
-                      >
-                        <span className="flex items-center gap-2">
-                          {s.weakTopics.includes(tp.id) && (
-                            <span
-                              className="size-2 shrink-0 rounded-full bg-amber-500"
-                              aria-hidden
-                            />
-                          )}
-                          {l(tp.name)}
-                        </span>
-                        <span className="shrink-0 text-xs text-slate-500">
-                          {topicQuestionCount(tp.id)}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            );
-          })}
-        </div>
-      </section>
+      <PracticeSection
+        percents={latest.sections}
+        weakTopics={s.weakTopics}
+        onPick={setPracticeTopic}
+      />
 
       {practiceTopic && (
         <PracticeModal
@@ -391,4 +321,328 @@ export default function DashboardPage() {
       </Modal>
     </Container>
   );
+}
+
+/** Practice by section and topic: last result per section, weak topics marked. */
+function PracticeSection({
+  percents,
+  weakTopics,
+  onPick,
+}: {
+  /** Percent per section from the latest test; null = no test yet. */
+  percents: SectionScores | null;
+  weakTopics: TopicId[];
+  onPick: (topic: TopicId) => void;
+}) {
+  const { t } = useI18n();
+  const l = useLocalize();
+  const D = t.dashboard;
+  const { questions } = useContent();
+  const topicQuestionCount = (id: TopicId) => questions.filter((q) => q.topic === id).length;
+
+  return (
+    <section aria-labelledby="practice" className="mt-10">
+      <h2 id="practice" className="text-2xl font-extrabold text-slate-900">
+        {D.practiceTitle}
+      </h2>
+      <p className="mt-1 text-slate-600">{D.practiceText}</p>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {sections.map((sec) => {
+          const pct = percents?.[sec.id];
+          const secTopics = Object.values(topics).filter((tp) => tp.section === sec.id);
+          return (
+            <Card key={sec.id} className="flex flex-col">
+              <h3 className="font-bold text-slate-900">{l(sec.name)}</h3>
+              {pct !== undefined && (
+                <ProgressBar
+                  value={pct}
+                  size="sm"
+                  className="mt-3"
+                  label={`${pct}% ${D.lastResult}`}
+                />
+              )}
+              <ul className="mt-4 space-y-1">
+                {secTopics.map((tp) => (
+                  <li key={tp.id}>
+                    <button
+                      type="button"
+                      onClick={() => onPick(tp.id)}
+                      className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm text-slate-700 hover:bg-slate-50"
+                    >
+                      <span className="flex items-center gap-2">
+                        {weakTopics.includes(tp.id) && (
+                          <span className="size-2 shrink-0 rounded-full bg-amber-500" aria-hidden />
+                        )}
+                        {l(tp.name)}
+                      </span>
+                      <span className="shrink-0 text-xs text-slate-500">
+                        {topicQuestionCount(tp.id)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/** Weak topics of the latest test, each with a "practice" button. */
+function WeakTopicsCard({
+  weakTopics,
+  onPick,
+}: {
+  weakTopics: TopicId[];
+  onPick: (topic: TopicId) => void;
+}) {
+  const { t } = useI18n();
+  const l = useLocalize();
+  const D = t.dashboard;
+  return (
+    <Card>
+      <h2 className="text-lg font-bold text-slate-900">{D.weakTitle}</h2>
+      {weakTopics.length === 0 ? (
+        <p className="mt-2 text-sm text-slate-600">{t.results.noWeak}</p>
+      ) : (
+        <ul className="mt-4 space-y-2">
+          {weakTopics.map((id) => (
+            <li
+              key={id}
+              className="flex items-center justify-between gap-3 rounded-xl bg-amber-50 p-3"
+            >
+              <span className="min-w-0">
+                <span className="block font-semibold text-slate-900">{l(topics[id].name)}</span>
+                <span className="block text-xs text-slate-600">
+                  {l(sections.find((x) => x.id === topics[id].section)!.name)}
+                </span>
+              </span>
+              <Button size="sm" variant="secondary" onClick={() => onPick(id)}>
+                {D.practice}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+/** Loading, "server asleep" and "test not saved yet" notes, with a retry button. */
+function ProgressNotes() {
+  const { t } = useI18n();
+  const P = t.progress;
+  const { loading, failed, saveFailed, reload } = useMyProgress();
+  const note = loading ? P.loading : failed ? P.loadFailed : saveFailed ? P.saveFailed : null;
+  if (!note) return null;
+  return (
+    <p
+      role="status"
+      className={cn(
+        'mt-3 flex flex-wrap items-center gap-2 text-sm',
+        loading ? 'text-slate-500' : 'text-amber-800',
+      )}
+    >
+      {note}
+      {!loading && (
+        <button type="button" onClick={reload} className="font-semibold underline">
+          {P.retry}
+        </button>
+      )}
+    </p>
+  );
+}
+
+/** The real dashboard of a logged-in student: their own saved results. */
+function MyDashboard({ me }: { me: Me }) {
+  const { t, lang } = useI18n();
+  const D = t.dashboard;
+  const P = t.progress;
+  const date = useDateFormat();
+  const resultLabel = useResultLabel();
+  const { progress } = useMyProgress();
+  const [practiceTopic, setPracticeTopic] = useState<TopicId | null>(null);
+
+  const firstName = me.name.split(' ')[0];
+  const contentLang: TeachingLang = me.student?.testLanguage ?? lang;
+  const target = progress?.student.targetScore ?? me.student?.targetScore ?? 150;
+  const results = progress?.results ?? [];
+  const latest = results.at(-1);
+  const prev = results.at(-2);
+  const first = results[0];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysLeft = Math.max(
+    0,
+    Math.round((parseDate(ORT_DATE).getTime() - today.getTime()) / 86400000),
+  );
+
+  const chartData = results.map((r, i) => ({
+    label: resultLabel(results, i),
+    date: date.short(r.date),
+    score: r.score,
+  }));
+  const progressPct =
+    latest && first
+      ? target <= first.score
+        ? 100
+        : Math.min(
+            100,
+            Math.max(0, Math.round(((latest.score - first.score) / (target - first.score)) * 100)),
+          )
+      : 0;
+  const change = latest && prev ? latest.score - prev.score : null;
+
+  return (
+    <Container className="py-8 sm:py-10">
+      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
+        {fmt(D.greeting, { name: firstName })}
+      </h1>
+      <p className="mt-1 text-slate-600">{fmt(D.subtitle, { days: daysLeft })}</p>
+      <ProgressNotes />
+
+      {me.student && (
+        <div className="mt-6">
+          <InviteCodeCard code={me.student.inviteCode} />
+        </div>
+      )}
+
+      {!latest ? (
+        progress && (
+          <Card className="mt-6 text-center">
+            <span className="bg-brand-100 text-brand-700 mx-auto flex size-12 items-center justify-center rounded-full">
+              <Icon name="target" className="size-6" />
+            </span>
+            <h2 className="mt-3 text-lg font-bold text-slate-900">{P.emptyTitle}</h2>
+            <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">{P.emptyText}</p>
+            <Button to="/diagnostic" className="mt-4">
+              {P.emptyCta}
+            </Button>
+          </Card>
+        )
+      ) : (
+        <>
+          <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <Kpi
+              icon="chart"
+              label={D.latestScore}
+              value={latest.score}
+              sub={
+                change === null ? (
+                  fmt(P.range, { low: latest.low, high: latest.high })
+                ) : (
+                  <span
+                    className={cn(
+                      'font-semibold',
+                      change >= 0 ? 'text-emerald-700' : 'text-rose-700',
+                    )}
+                  >
+                    {fmt(P.changeSince, { change: `${change >= 0 ? '+' : ''}${change}` })}
+                  </span>
+                )
+              }
+            />
+            <Kpi
+              icon="target"
+              label={D.target}
+              value={target}
+              sub={fmt(D.toTarget, { n: Math.max(0, target - latest.score) })}
+            />
+            <Kpi
+              icon="check"
+              label={t.results.correct}
+              value={`${latest.correct}/${latest.total}`}
+            />
+            <Kpi icon="book" tone="amber" label={P.testsTaken} value={results.length} />
+          </div>
+
+          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+            <Card>
+              <h2 className="text-lg font-bold text-slate-900">{D.chartTitle}</h2>
+              <div className="mt-4">
+                <ScoreLineChart
+                  data={chartData}
+                  target={target}
+                  threshold={exam.universityThreshold}
+                  targetLabel={fmt(D.chartTarget, { n: target })}
+                  thresholdLabel={fmt(D.chartThreshold, { n: exam.universityThreshold })}
+                />
+              </div>
+              <div className="sr-only">
+                <table>
+                  <caption>{D.chartTitle}</caption>
+                  <thead>
+                    <tr>
+                      <th>{D.tableDate}</th>
+                      <th>{D.tableTest}</th>
+                      <th>{D.tableScore}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {chartData.map((d, i) => (
+                      <tr key={i}>
+                        <td>{d.date}</td>
+                        <td>{d.label}</td>
+                        <td>{d.score}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="mt-5 border-t border-slate-100 pt-5">
+                <p className="text-sm font-semibold text-slate-900">{D.progressTitle}</p>
+                <ProgressBar
+                  value={progressPct}
+                  className="mt-2"
+                  label={fmt(D.progressText, { from: first.score, to: target, pct: progressPct })}
+                />
+              </div>
+            </Card>
+            <WeakTopicsCard weakTopics={latest.weakTopics} onPick={setPracticeTopic} />
+          </div>
+        </>
+      )}
+
+      {/* Lessons and homework come with a group (tutor panel step). */}
+      <Card className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-bold text-slate-900">{P.groupTitle}</h2>
+          <p className="text-sm text-slate-600">{P.groupText}</p>
+        </div>
+        <Button to="/packages" variant="secondary" className="shrink-0">
+          {P.groupCta}
+        </Button>
+      </Card>
+
+      <PracticeSection
+        percents={latest?.sections ?? null}
+        weakTopics={latest?.weakTopics ?? []}
+        onPick={setPracticeTopic}
+      />
+
+      {practiceTopic && (
+        <PracticeModal
+          key={practiceTopic}
+          topic={practiceTopic}
+          contentLang={contentLang}
+          onClose={() => setPracticeTopic(null)}
+        />
+      )}
+    </Container>
+  );
+}
+
+export default function DashboardPage() {
+  const { user, ready } = useAuth();
+  const { t } = useI18n();
+  if (!ready) {
+    return (
+      <Container className="py-16 text-center text-slate-500">
+        <p role="status">{t.common.loading}</p>
+      </Container>
+    );
+  }
+  return user?.role === 'student' ? <MyDashboard me={user} /> : <DemoDashboard />;
 }
