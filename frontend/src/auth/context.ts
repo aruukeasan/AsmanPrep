@@ -14,6 +14,10 @@ export type AuthValue = {
   registerStudent: (data: StudentSignUp) => Promise<UserResult>;
   registerParent: (data: ParentSignUp) => Promise<UserResult>;
   linkChild: (inviteCode: string) => Promise<UserResult>;
+  /** Students: replace the invite code (the old one stops working). */
+  renewInviteCode: () => Promise<UserResult>;
+  /** Students: stop a parent from seeing their results. */
+  removeParent: (parentId: number) => Promise<UserResult>;
 };
 
 export const AuthContext = createContext<AuthValue | null>(null);

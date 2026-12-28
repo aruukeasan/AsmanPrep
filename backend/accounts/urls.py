@@ -11,4 +11,6 @@ urlpatterns = [
     path("register/student/", views.register_student, name="auth-register-student"),
     path("register/parent/", views.register_parent, name="auth-register-parent"),
     path("link-child/", views.link_child, name="auth-link-child"),
+    path("invite-code/renew/", views.renew_invite_code, name="auth-invite-renew"),
+    path("parents/<int:parent_id>/remove/", views.remove_parent, name="auth-remove-parent"),
 ]

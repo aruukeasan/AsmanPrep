@@ -1,9 +1,11 @@
 import secrets
+from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser, UserManager
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
 
 
 class AsmanUserManager(UserManager):
@@ -41,6 +43,9 @@ class User(AbstractUser):
 # No 0/O, 1/I/L: easy to read aloud and type on a phone.
 INVITE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 INVITE_LENGTH = 6
+# A code works for this many days. Then the student makes a new one, so an old code left in a
+# chat or a screenshot can't be used later to see the student's results.
+INVITE_VALID_DAYS = 7
 
 
 def new_invite_code():
@@ -95,6 +100,9 @@ class StudentProfile(models.Model):
         default=new_invite_code,
         help_text="Ученик даёт этот код родителю, чтобы связать аккаунты.",
     )
+    invite_code_created_at = models.DateTimeField(
+        "код создан", default=timezone.now, help_text=f"Код действует {INVITE_VALID_DAYS} дней."
+    )
     created_at = models.DateTimeField("создан", auto_now_add=True)
 
     class Meta:
@@ -103,6 +111,16 @@ class StudentProfile(models.Model):
 
     def __str__(self):
         return str(self.user)
+
+    @property
+    def invite_code_expires_at(self):
+        return self.invite_code_created_at + timedelta(days=INVITE_VALID_DAYS)
+
+    def renew_invite_code(self):
+        """Give the student a new code. The old one stops working at once."""
+        self.invite_code = new_invite_code()
+        self.invite_code_created_at = timezone.now()
+        self.save(update_fields=["invite_code", "invite_code_created_at"])
 
 
 class FamilyLink(models.Model):
@@ -133,3 +151,18 @@ class FamilyLink(models.Model):
 
     def __str__(self):
         return f"{self.parent} → {self.student}"
+
+
+class LoginLock(models.Model):
+    """Wrong passwords per phone. Kept in the database, so a server restart doesn't reset it."""
+
+    phone = models.CharField("телефон", max_length=20, unique=True)
+    failures = models.PositiveSmallIntegerField("неудачных попыток", default=0)
+    last_failure_at = models.DateTimeField("последняя неудачная попытка", default=timezone.now)
+
+    class Meta:
+        verbose_name = "блокировка входа"
+        verbose_name_plural = "блокировки входа"
+
+    def __str__(self):
+        return f"{self.phone}: {self.failures}"

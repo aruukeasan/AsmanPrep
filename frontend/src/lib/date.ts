@@ -24,3 +24,10 @@ export function useDateFormat() {
     },
   };
 }
+
+/** A server date-time ("2026-12-28T10:00:00+00:00") → the local calendar day "YYYY-MM-DD". */
+export function localDay(dateTime: string): string {
+  const d = new Date(dateTime);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}

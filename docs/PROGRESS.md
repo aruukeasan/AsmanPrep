@@ -34,6 +34,9 @@ Roadmap for the AsmanPrep prototype. Tick a step when it is built, linted, built
 - [x] **B5. Saving results:** diagnostic results and dashboard history stored on the server
   (`progress` app; the server counts the score; logged-in students and parents see real data on
   `/dashboard` and `/parent`; a test taken before signing up is saved after sign-up)
+  - [x] Family safety: invite codes expire after 7 days; a student can make a new code (the old
+    one stops working at once) and remove any linked parent from `/dashboard`; the login lockout is
+    kept in the database (`LoginLock`), so a server restart doesn't reset it
 - [ ] **B6. Telegram bot (aiogram):** weekly parent reports and lesson reminders
 - [ ] **B7. Payments:** manual confirmation in the admin first, then a local provider
 - [x] **B8. Server hosting:** PostgreSQL + backend deployed (Render or Railway), auto-deploy from GitHub

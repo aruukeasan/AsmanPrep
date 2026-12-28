@@ -264,6 +264,24 @@ const ky = {
     addChild: 'Дагы бир баланы кошуу',
     addChildSubmit: 'Кошуу',
     childAdded: 'Бала кошулду',
+    // Family safety: the student controls who sees their results.
+    inviteValidUntil: 'Код {date} чейин иштейт', // TODO: native check
+    inviteNew: 'Жаңы код',
+    inviteNewTitle: 'Жаңы код түзөлүбү?',
+    inviteNewText: 'Эски код ошол замат иштебей калат. Буга чейин кошулган ата-энелер кала берет.', // TODO: native check
+    inviteNewConfirm: 'Ооба, жаңы код',
+    inviteNewDone: 'Жаңы код даяр',
+    cancel: 'Жокко чыгаруу',
+    parentsTitle: 'Жыйынтыктарыңызды ким көрөт',
+    parentsNone: 'Азырынча эч ким кошула элек.',
+    parentLinkedOn: '{date} кошулган', // TODO: native check
+    parentRemove: 'Өчүрүү',
+    parentRemoveTitle: 'Тизмеден өчүрүлсүнбү?', // TODO: native check
+    parentRemoveText:
+      '{name} мындан ары жыйынтыктарыңызды көрбөйт. Кайра кошуу үчүн жаңы код бериңиз.', // TODO: native check
+    parentRemoveConfirm: 'Ооба, өчүрүү',
+    parentsWarning:
+      'Кодду ата-энеңизге гана бериңиз. Тизмеде тааныбаган адам болсо, аны өчүрүп, жаңы код түзүңүз.', // TODO: native check
     loggedIn: 'Сиз кирдиңиз: {name}',
     errors: {
       required: 'Бул талааны толтуруңуз',
@@ -282,6 +300,8 @@ const ky = {
       too_many_attempts: 'Өтө көп аракет болду. 15 мүнөттөн кийин кайра аракет кылыңыз.',
       server_unavailable: 'Сервер ойгонуп жатат. Бир мүнөттөн кийин кайра аракет кылыңыз.',
       login_required: 'Адегенде кириңиз',
+      students_only: 'Бул окуучулар үчүн гана',
+      not_found: 'Табылган жок. Баракты жаңыртып көрүңүз.',
       parents_only: 'Бул ата-энелер үчүн гана',
       unknown: 'Бир нерсе туура эмес болду. Кайра аракет кылыңыз.',
     },

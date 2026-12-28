@@ -260,6 +260,24 @@ const ru: Dict = {
     addChild: 'Добавить ещё одного ребёнка',
     addChildSubmit: 'Добавить',
     childAdded: 'Ребёнок добавлен',
+    // Family safety: the student controls who sees their results.
+    inviteValidUntil: 'Код действует до {date}',
+    inviteNew: 'Новый код',
+    inviteNewTitle: 'Создать новый код?',
+    inviteNewText: 'Старый код сразу перестанет работать. Уже добавленные родители останутся.',
+    inviteNewConfirm: 'Да, новый код',
+    inviteNewDone: 'Новый код готов',
+    cancel: 'Отмена',
+    parentsTitle: 'Кто видит ваши результаты',
+    parentsNone: 'Пока никто не добавлен.',
+    parentLinkedOn: 'Добавлен {date}',
+    parentRemove: 'Удалить',
+    parentRemoveTitle: 'Убрать из списка?',
+    parentRemoveText:
+      '{name} больше не будет видеть ваши результаты. Чтобы добавить снова, дайте новый код.',
+    parentRemoveConfirm: 'Да, удалить',
+    parentsWarning:
+      'Давайте код только родителям. Если в списке есть незнакомый человек, удалите его и создайте новый код.',
     loggedIn: 'Вы вошли: {name}',
     errors: {
       required: 'Заполните это поле',
@@ -278,6 +296,8 @@ const ru: Dict = {
       too_many_attempts: 'Слишком много попыток. Попробуйте через 15 минут.',
       server_unavailable: 'Сервер просыпается. Попробуйте ещё раз через минуту.',
       login_required: 'Сначала войдите',
+      students_only: 'Это только для учеников',
+      not_found: 'Не найдено. Обновите страницу.',
       parents_only: 'Это только для родителей',
       unknown: 'Что-то пошло не так. Попробуйте ещё раз.',
     },

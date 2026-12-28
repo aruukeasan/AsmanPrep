@@ -3,6 +3,7 @@ import ScoreLineChart from '../components/charts/ScoreLineChart';
 import Container from '../components/layout/Container';
 import Icon, { type IconName } from '../components/Icon';
 import InviteCodeCard from '../components/InviteCodeCard';
+import LinkedParentsCard from '../components/LinkedParentsCard';
 import PracticeModal from '../components/PracticeModal';
 import { useAuth } from '../auth/context';
 import { useContent } from '../content/context';
@@ -504,8 +505,9 @@ function MyDashboard({ me }: { me: Me }) {
       <ProgressNotes />
 
       {me.student && (
-        <div className="mt-6">
-          <InviteCodeCard code={me.student.inviteCode} />
+        <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+          <InviteCodeCard code={me.student.inviteCode} expiresAt={me.student.inviteCodeExpiresAt} />
+          <LinkedParentsCard parents={me.parents ?? []} />
         </div>
       )}
 

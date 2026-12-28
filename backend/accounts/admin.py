@@ -1,14 +1,14 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
-from .models import FamilyLink, StudentProfile, User
+from .models import FamilyLink, LoginLock, StudentProfile, User
 
 
 class StudentProfileInline(admin.StackedInline):
     model = StudentProfile
     can_delete = False
     extra = 0
-    readonly_fields = ("invite_code", "created_at")
+    readonly_fields = ("invite_code", "invite_code_created_at", "created_at")
 
 
 class ChildrenInline(admin.TabularInline):
@@ -70,3 +70,15 @@ class FamilyLinkAdmin(admin.ModelAdmin):
         "student__phone",
     )
     autocomplete_fields = ("parent", "student")
+
+
+@admin.register(LoginLock)
+class LoginLockAdmin(admin.ModelAdmin):
+    """Phones with wrong passwords. Delete a row to unlock that phone at once."""
+
+    list_display = ("phone", "failures", "last_failure_at")
+    search_fields = ("phone",)
+    readonly_fields = ("phone", "failures", "last_failure_at")
+
+    def has_add_permission(self, request):
+        return False
