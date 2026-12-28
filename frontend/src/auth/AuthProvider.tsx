@@ -71,6 +71,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       registerStudent: (data: StudentSignUp) => send('/api/auth/register/student/', data),
       registerParent: (data: ParentSignUp) => send('/api/auth/register/parent/', data),
       linkChild: (inviteCode) => send('/api/auth/link-child/', { inviteCode }),
+      renewInviteCode: () => send('/api/auth/invite-code/renew/', {}),
+      removeParent: (parentId) => send(`/api/auth/parents/${parentId}/remove/`, {}),
       logout: async () => {
         await send('/api/auth/logout/', {});
         // A shared phone or computer: forget this person's demo progress too.

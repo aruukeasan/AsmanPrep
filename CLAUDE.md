@@ -59,7 +59,7 @@ The repo has two parts: `frontend/` (the website) and `backend/` (Python server)
 All frontend paths below (`src/...`) are inside `frontend/`.
 
 - Backend: Python 3.12+, Django, Django Admin, ruff. Custom user model `accounts.User`
-  (roles: student, parent, tutor, staff). SQLite locally; PostgreSQL planned for the server.
+  (roles: student, parent, tutor, staff). SQLite locally; PostgreSQL (Neon) on the server.
   Settings for the server come from environment variables (`backend/.env.example`), never committed.
   The owner chose Python for the backend: keep backend code in Python.
 - Frontend: React + TypeScript + Tailwind CSS + React Router + Recharts. ESLint + Prettier.
@@ -172,7 +172,9 @@ When checking live URLs with Windows curl here, add `--ssl-no-revoke` (revocatio
 Background dev servers started here can outlive TaskStop: after stopping, check ports 5173/8001 and stop
 leftover node/python processes you started (never the owner's own, e.g. MarketPlace on 8000).
 Backend B4 done: accounts API under `/api/auth/` (me, login, logout, register/student, register/parent,
-link-child); login lockout after 10 wrong passwords per phone for 15 min (local-memory cache).
+link-child, invite-code/renew, parents/<id>/remove); login lockout after 10 wrong passwords per
+phone for 15 min (`LoginLock` table, admin can delete a row to unlock). Invite codes work 7 days
+(`INVITE_VALID_DAYS`); a student sees who is linked and can remove them on `/dashboard`.
 Backend B5 done: `progress` app (TestResult, server-side scoring, `/api/results/`, `/api/progress/`).
 From B5 on the owner makes the commits and pushes: edit + run checks, then suggest commits.
 
